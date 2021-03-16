@@ -29,4 +29,4 @@ If supplying a folder of either paired-end OR single-end reads, users can option
 - Description of HybPiper 'super-contig' approach, and potential issues
 
 
-[1]http://www.usadellab.org/cms/?page=trimmomatic "Link to Trimmomatic website"
+[1]:http://www.usadellab.org/cms/?page=trimmomatic "Link to Trimmomatic website"
