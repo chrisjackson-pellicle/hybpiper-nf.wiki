@@ -16,8 +16,8 @@
 
 - **`09_sequences_intron`**
 
-- `10_sequences_supercontig`
+- **`10_sequences_supercontig`**
 
-- `11_paralogs`
+- **`11_paralogs`**
 
-- `12_paralogs_noChimeras`
+- **`12_paralogs_noChimeras`**
