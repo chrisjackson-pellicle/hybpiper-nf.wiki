@@ -1,0 +1,42 @@
+To run the `hybpiper_pipeline_v1_7.nf` pipeline on a Linux system, all you need to install is [Nextflow][1] (required Java version 8 or later) and [Singularity][2] version 3.2 or later (it might work with earlier versions on Singularity, but I haven’t tested it).
+
+1.  I’d recommend installing Singularity via the package manager [conda][3]. 
+2.  Once Singularity is installed, you can download the HybPiper Singularity container (file size 1.89 GB) using the command:
+
+    `singularity pull library://chrisjackson-pellicle/collection/hybpiper_only:latest`. 
+
+3.  Download the HybPiper Nextflow pipeline and its associated config file from: [LINK]
+
+4.  Open the Nextflow config file `nextflow_hybpiper.config` and change the lines:
+
+    `container = 'library://chrisjackson-pellicle/collection/hybpiper_only:latest'` 
+
+    ...to point towards the full path of the `hybpiper_only.sif` container file you’ve just downloaded to your system e.g.
+
+    `container = 'file:///home/cjackson/hybpiper_only.sif'`
+
+    NOTE the `file://` prefix before the full path name. 
+
+    **ALTERNATIVELY**: 
+
+    Just run the Nextflow pipeline with the config file as provided i.e. with the line 
+
+    `container = 'library://chrisjackson-pellicle/collection/hybpiper_only:latest'`. 
+
+     The first time the pipeline is run it will download the Singularity image to a folder in your current working directory called `singularity-images`. The downside of this approach is that if you run the script in another directory (e.g. on a different dataset), you’ll need to download the Singularity image again. So, you’re probably better off manually downloading it, and changing the config file to point towards the full path. 
+
+There are further ways to customise the run to your system/HPC (details forthcoming), but you can now use the following command to view the help text for the HybPiper Nextflow pipeline:
+
+nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config
+
+See full options [here][4].
+
+You could then run the pipeline using the command e.g.:
+
+    nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config --illumina_reads_directory mapped_reads_for_hybpiper --target_file Angiosperms353_targetSequences.fasta
+
+
+[1]:https://www.nextflow.io/ "Link to Nextflow website"
+[2]:https://sylabs.io/guides/3.7/admin-guide/installation.html#installation-on-linux "Link to Singularity website"
+[3]:https://anaconda.org/conda-forge/singularity "Link to conda Singularity"
+[4]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV#nextflow-pipeline-options-and-parameters "Link to pipeline options and parameters"
