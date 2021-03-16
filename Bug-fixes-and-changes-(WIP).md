@@ -6,7 +6,7 @@
 - Misc fixes
    - Fixed a ‘ZeroDivisionError: float division by zero’ error in hybpiper_stats.py, cause when no reads map to the target file (see function enrich_efficiency_bwa())
    - Range tests fix so that good contigs with same exonerate hits aren’t both thrown out (see function tuple_subsume())
-   - 
+   - Fixed the run stats when using blastx for read mapping so that e.g. columns ‘GenesAt75pct’, GenesAt150pct show the correct values.
 - No supercontigs option i.e. just return the longest single SPAdes contig
 - Merged option - optionally merge paired end reads and run SPAdes assembly with merged and unmerged - gives better results when your Illumina library fragment size is small enough for R1 and R2 reads to overlap
 - .gz file input option - allows input read files to be compressed in .gz format
