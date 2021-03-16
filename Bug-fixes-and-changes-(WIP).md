@@ -1,0 +1,13 @@
+- Read mapping to detect putative chimeras
+- Exonerate -refine full with fallback
+- SPAdes SC mode? 
+- Reporting when supercontigs are made for a sample/locus (i.e. when multiple SPAdes contigs are concatenated together) 
+- Reporting when supercontig creation requires trimming of overlaps between concatenated contigs (cause by overlaps in Exonerate hits, likely due to the contigs originating from different paralogs rather than being exons of the same gene)
+- Misc fixes
+   - Fixed a ‘ZeroDivisionError: float division by zero’ error in hybpiper_stats.py, cause when no reads map to the target file (see function enrich_efficiency_bwa())
+   - Range tests fix so that good contigs with same exonerate hits aren’t both thrown out (see function tuple_subsume())
+   - 
+- No supercontigs option i.e. just return the longest single SPAdes contig
+- Merged option - optionally merge paired end reads and run SPAdes assembly with merged and unmerged - gives better results when your Illumina library fragment size is small enough for R1 and R2 reads to overlap
+- .gz file input option - allows input read files to be compressed in .gz format
+- Additional stats reporting
