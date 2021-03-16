@@ -7,19 +7,20 @@ If supplying a folder of either paired-end OR single-end reads, users can option
 - If the flag `--use_trimmomatic` is used while providing paired-end reads, SPAdes assemblies will be run with forward and reverse trimmed reads, as well as a concatenated file of single-end orphaned reads (the latter referring to reads with a mate that did not pass the Trimmomatic filtering. 
 
 - The default parameters for the Trimmomatic run are:
-    ILLUMINACLIP:TruSeq3-PE-2.fa:2:30:10:1:true LEADING:3 TRAILING:3  SLIDINGWINDOW:4:20 MINLEN:36
 
-    OR
+      ILLUMINACLIP:TruSeq3-PE-2.fa:2:30:10:1:true LEADING:3 TRAILING:3  SLIDINGWINDOW:4:20 MINLEN:36
 
-    ILLUMINACLIP:TruSeq3-SE.fa:2:30:10:1:true LEADING:3 TRAILING:3  SLIDINGWINDOW:4:20 MINLEN:36
+      For paired-end reads OR
+
+      ILLUMINACLIP:TruSeq3-SE.fa:2:30:10:1:true LEADING:3 TRAILING:3  SLIDINGWINDOW:4:20 MINLEN:36
 
 - These parameters can be changed using the hybpiper_pipeline_v1_7.nf  script options:
 
-    --trimmomatic_leading_quality <int>
-    --trimmomatic_trailing_quality <int>
-    --trimmomatic_min_length <int>
-    --trimmomatic_sliding_window_size <int>
-    --trimmomatic_sliding_window_quality <int>
+      --trimmomatic_leading_quality <int>
+      --trimmomatic_trailing_quality <int>
+      --trimmomatic_min_length <int>
+      --trimmomatic_sliding_window_size <int>
+      --trimmomatic_sliding_window_quality <int>
 
 
 
