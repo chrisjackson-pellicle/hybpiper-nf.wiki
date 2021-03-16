@@ -5,7 +5,7 @@ Unfortunately, the [Singularity port][1] for macOS has a [bug](#singularity-for-
 3.  Install a plugin for resizing the hard disk size of Vagrant machines using the command `vagrant plugin install vagrant-disksize`.
 4.  OPTIONAL: install [Vagrant Manager for Mac][5]. This program provides a handy GUI for managing Vagrant machines e.g. viewing those currently running, starting and stopping them, etc.  This is just a standard Mac click-through install. 
 5.  Create a directory to be used for your Vagrant virtual machine e.g. `mkdir hybpiper-vagrant-vm; cd hybpiper-vagrant-vm`.
-6.  Copy the provided Vagrant file (https://drive.google.com/file/d/1zQq4p3O9d5tdO5bT9HE9YQ8W7JzRgrUH/view?usp=sharing), which is simply called  `Vagrantfile`, into the directory you’ve created. 
+6.  Copy the provided Vagrant file into the directory you’ve created. The Vagrant file can be obtained by downloading this repo from the main page; the the required file is simply called `Vagrantfile`. Alternatively, you can copy the content [here][7] to a text file, and save it as `Vagrantfile` (note the lack of file extension). 
 7.  Open `Vagrantfile` in a text editor, and change the line `vb.memory = "5120"` and `vb.cpus = "4"` to match the amount of RAM (here 5120 MB or 5GB) and the number of CPUs you’d like your virtual machine to have. You’ll probably want to use fewer CPUs and less RAM than available on your host machine, so that there are sufficient resources to still run macOS without bogging down. Save the file. 
 8.  By default, the HDD drive size for the Vagrant machine is set to ~20 GB. If you need more for your analysis this can be expanded. In the `Vagrantfile`, change the line `config.disksize.size = '20GB'` to the larger size required (e.g. ‘30GB'). Save the file. 
 9.  In the directory containing `Vagrantfile`, type the command `vagrant up` and press enter. The first time you run this command it’ll download the appropriate Vagrant “box” containing Ubuntu 18.04 with Singularity installed. It’ll then install Nextflow, and launch the virtual machine. 
@@ -43,3 +43,4 @@ For those interested, Nextflow generates compound bash commands with individual 
 [4]:https://www.vagrantup.com/downloads "Link to Vagrant for Mac"
 [5]:https://github.com/lanayotech/vagrant-manager/releases "Link to Vagrant Manager for Mac"
 [6]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Running-on-Linux "Link to Running on Linux Wiki"
+[7]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV/blob/6c4a782ec3c30dcaf14d58801e76ab499d6a247f/Vagrantfile "Link to Vagrantfile"
