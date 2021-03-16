@@ -31,7 +31,7 @@ This process is not without risks, particularly for samples that have high level
 
 ## Detection of putative chimeric contigs
 
-As described [above](#running-the-pipeline-with-the-`--nosupercontigs`-flag), HybPiper can occasionally construct chimeric sequences for a given locus by stitching together contigs corresponding to different paralogs. 
+As described [above](#running-the-pipeline-with-the---nosupercontigs-flag), HybPiper can occasionally construct chimeric sequences for a given locus by stitching together contigs corresponding to different paralogs. 
 
 The `hybpiper_pipeline_v1_7.nf` pipeline implements a (currently very rough and not very sensitive) method to detect such putative chimeras, as follows:
 
