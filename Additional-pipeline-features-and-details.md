@@ -14,7 +14,7 @@ If supplying a folder of either paired-end OR single-end reads, users can option
 
       ILLUMINACLIP:TruSeq3-SE.fa:2:30:10:1:true LEADING:3 TRAILING:3  SLIDINGWINDOW:4:20 MINLEN:36
 
-- These parameters can be changed using the hybpiper_pipeline_v1_7.nf  script options:
+- These parameters can be changed using the `hybpiper_pipeline_v1_7.nf` pipeline options:
 
       --trimmomatic_leading_quality <int>
       --trimmomatic_trailing_quality <int>
