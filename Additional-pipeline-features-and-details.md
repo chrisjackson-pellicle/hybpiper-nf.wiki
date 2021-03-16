@@ -22,6 +22,17 @@ If supplying a folder of either paired-end OR single-end reads, users can option
       --trimmomatic_sliding_window_size <int>
       --trimmomatic_sliding_window_quality <int>
 
+## Using BLASTx `[RECOMMENDED]` to map reads rather than BWA
+
+Describe increased sensitivity, increased contig recovery (presence and/or length).
+
+Describe flags `--use_blastx`, `--translate_target_file_for_blastx` and `--blastx_evalue <value>`.
+
+## Reducing the coverage cut-off for SPAdes assembly
+
+Describe `--cov_cutoff <int>` flag, and pros and cons of altering the default of 8. 
+
+
 ## Running the pipeline with the `--nosupercontigs` flag
 
 By default, in cases where a single SPAdes contig covering most of a target locus ***isn't*** recovered for a given sample/gene, HybPiper will attempt to reconstruct as much sequence as possible by stitching together multiple contigs corresponding to different regions of the locus. During this process is creates 'supercontigs'; see the [figure][2] at the `mossmatters` Wiki for a general overview.
@@ -38,7 +49,23 @@ The `hybpiper_pipeline_v1_7.nf` pipeline implements a (currently very rough and 
 1. Step on description
 etc.  
 
+## Detection of paralogs
 
+Describe default method.
+
+Describe `--paralog_warning_min_len_percent` flag.
+
+## Merging reads prior to SPAdes assembly
+
+Describe use case with short library insert size.
+
+Describe `--merged` flag.
+
+## Managing computing resources
+
+Describe the `--num_forks <int>` flag.
+
+Describe editing the `hybpiper_v1_7.config` file to adapt the pipeline to local and HPC environments.
 
 
 [1]:http://www.usadellab.org/cms/?page=trimmomatic "Link to Trimmomatic website"
