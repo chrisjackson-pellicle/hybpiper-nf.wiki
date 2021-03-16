@@ -23,7 +23,7 @@ To run the `hybpiper_pipeline_v1_7.nf` pipeline on a Linux system, all you need 
 
     `container = 'library://chrisjackson-pellicle/collection/hybpiper_only:latest'`. 
 
-     The first time the pipeline is run it will download the Singularity image to a folder in your current working directory called `singularity-images`. The downside of this approach is that if you run the script in another directory (e.g. on a different dataset), you’ll need to download the Singularity image again. So, you’re probably better off manually downloading it, and changing the config file to point towards the full path. 
+**NOTE**: The first time the pipeline is run it will download the Singularity image to a folder in your current working directory called `singularity-images`. The downside of this approach is that if you run the script in another directory (e.g. on a different dataset), you’ll need to download the Singularity image again. So, you’re probably better off manually downloading it, and changing the config file to point towards the full path. 
 
 There are further ways to customise the run to your system/HPC (details forthcoming), but you can now use the following command to view the help text for the HybPiper Nextflow pipeline:
 
