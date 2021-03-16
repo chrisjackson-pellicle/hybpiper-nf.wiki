@@ -46,9 +46,9 @@ As described [above](#running-the-pipeline-with-the---nosupercontigs-flag), HybP
 
 The `hybpiper_pipeline_v1_7.nf` pipeline implements a (currently very rough and not very sensitive) method to detect such putative chimeras. Details, including the effect of pipeline parameters `--discordant_reads_edit_distance <int>` and `--discordant_reads_cutoff <int>`, are described [here][3].
 
-After running the pipeline and recovering putative paralog sequences, all 'main' loci sequences (regardless of whether they've been flagged as putative chimeras or not), together with putative paralogs are recovered and are available as per-target `.fasta` files in results subfolder `11_paralogs`.
+After running the pipeline and recovering putative paralog sequences, all 'main' loci sequences (regardless of whether they've been flagged as putative chimeras or not), together with putative paralogs, are recovered and are available as per-target `.fasta` files in the results subfolder `11_paralogs`.
 
-The results subfolder `12_paralogs_noChimeras`, on the other hand, contains the same data as folder `11_paralogs` except putative chimera sequences have been removed.
+The results subfolder `12_paralogs_noChimeras` contains the same data as folder `11_paralogs`, except that putative chimeric sequences have been removed.
 
 
 ## Adjusting sensitivity of paralog detection
