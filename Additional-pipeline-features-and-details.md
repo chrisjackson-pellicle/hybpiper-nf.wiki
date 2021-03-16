@@ -26,12 +26,19 @@ If supplying a folder of either paired-end OR single-end reads, users can option
 
 By default, in cases where a single SPAdes contig covering most of a target locus ***isn't*** recovered for a given sample/gene, HybPiper will attempt to reconstruct as much sequence as possible by stitching together multiple contigs corresponding to different regions of the locus. During this process is creates 'supercontigs'; see the [figure][2] at the `mossmatters` Wiki for a general overview.
 
-This process is not without risks, particularly for samples that have high levels of paralogy. In such cases, creating 'supercontigs' can result in contigs from different paralogs being stitched together, potentially resulting in reduced phylogenetic resolution or misleading results. The `hybpiper_pipeline_v1_7.nf` pipeline allows the optional  flag `--nosupercontigs`. When provided, 'supercontigs' will not be constructed and only the single longest contig will be returned for each sample/gene. **Note:** In cases where your target file corresponds to mutli-exon genes with long introns, running the pipeline with the `--nosupercontigs` can dramatically reduce the total loci sequence length recovered. 
+This process is not without risks, particularly for samples that have high levels of paralogy. In such cases, creating 'supercontigs' can result in contigs from different paralogs being stitched together, resulting in 'chimeric' loci sequences. This potentially results in reduced phylogenetic resolution or misleading results. The `hybpiper_pipeline_v1_7.nf` pipeline allows the optional  flag `--nosupercontigs`. When provided, 'supercontigs' will not be constructed and only the single longest contig will be returned for each sample/gene. **Note:** In cases where your target file corresponds to mutli-exon genes with long introns, running the pipeline with the `--nosupercontigs` can dramatically reduce the total loci sequence length recovered. 
 
 
 ## Detection of putative chimeric contigs
 
-- Description of HybPiper 'super-contig' approach, and potential issues
+As described [above](#running-the-pipeline-with-the-`--nosupercontigs`-flag), HybPiper can occasionally construct chimeric sequences for a given locus by stitching together contigs corresponding to different paralogs. 
+
+The `hybpiper_pipeline_v1_7.nf` pipeline implements a (currently very rough and not very sensitive) method to detect such putative chimeras, as follows:
+
+1. Step on description
+etc.  
+
+
 
 
 [1]:http://www.usadellab.org/cms/?page=trimmomatic "Link to Trimmomatic website"
