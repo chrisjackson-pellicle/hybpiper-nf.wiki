@@ -51,7 +51,7 @@ After running the pipeline and recovering putative paralog sequences, all 'main'
 The results subfolder `12_paralogs_noChimeras`, on the other hand, contains the same data as folder `11_paralogs` except putative chimera sequences have been removed.
 
 
-## Detection of paralogs
+## Adjusting sensitivity of paralog detection
 
 Describe default method.
 
