@@ -3,17 +3,17 @@ To run the `hybpiper_pipeline_v1_7.nf` pipeline on a Linux system, all you need 
 1.  I’d recommend installing Singularity via the package manager [conda][3]. 
 2.  Once Singularity is installed, you can download the HybPiper Singularity container (file size 1.89 GB) using the command:
 
-    `singularity pull library://chrisjackson-pellicle/collection/hybpiper_only:latest`. 
+    `singularity pull library://chrisjackson-pellicle/collection/hybpiper-rbgv:latest`. 
 
 3.  Download the HybPiper Nextflow pipeline and its associated config file from: [LINK]
 
 4.  Open the Nextflow config file `nextflow_hybpiper.config` and change the lines:
 
-    `container = 'library://chrisjackson-pellicle/collection/hybpiper_only:latest'` 
+    `container = 'library://chrisjackson-pellicle/collection/hybpiper-rbgv:latest'` 
 
-    ...to point towards the full path of the `hybpiper_only.sif` container file you’ve just downloaded to your system e.g.
+    ...to point towards the full path of the `hybpiper-rbgv.sif` container file you’ve just downloaded to your system e.g.
 
-    `container = 'file:///home/cjackson/hybpiper_only.sif'`
+    `container = 'file:///home/cjackson/hybpiper-rbgv.sif'`
 
     NOTE the `file://` prefix before the full path name. 
 
@@ -21,7 +21,7 @@ To run the `hybpiper_pipeline_v1_7.nf` pipeline on a Linux system, all you need 
 
     Just run the Nextflow pipeline with the config file as provided i.e. with the line 
 
-    `container = 'library://chrisjackson-pellicle/collection/hybpiper_only:latest'`. 
+    `container = 'library://chrisjackson-pellicle/collection/hybpiper-rbgv:latest'`. 
 
 
 
@@ -35,7 +35,7 @@ See full options [here][4].
 
 You could then run the pipeline using the command e.g.:
 
-    nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config --illumina_reads_directory mapped_reads_for_hybpiper --target_file Angiosperms353_targetSequences.fasta
+    nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config --illumina_reads_directory reads_for_hybpiper --target_file Angiosperms353_targetSequences.fasta
 
 
 [1]:https://www.nextflow.io/ "Link to Nextflow website"
