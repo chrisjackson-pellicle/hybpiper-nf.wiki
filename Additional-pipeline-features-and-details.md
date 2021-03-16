@@ -1,4 +1,4 @@
-## Running Trimmomatic
+## Trimming input reads using Trimmomatic
 
 If supplying a folder of either paired-end OR single-end reads, users can optionally choose to trim their reads using the software [Trimmomatic][1], by using the flag `--use_trimmomatic`. 
 
@@ -22,6 +22,11 @@ If supplying a folder of either paired-end OR single-end reads, users can option
       --trimmomatic_sliding_window_size <int>
       --trimmomatic_sliding_window_quality <int>
 
+## Running the pipeline with the `--nosupercontigs` flag
+
+By default, in cases where a single SPAdes contig covering most of a target locus ***isn't*** recovered for a given sample/gene, HybPiper will attempt to reconstruct as much sequence as possible by stitching together multiple contigs corresponding to different regions of the locus. During this process is creates 'supercontigs'; see the [figure][2] at the `mossmatters` Wiki for a general overview.
+
+This process is not without risks, particularly for samples that have high levels of paralogy. In such cases, creating 'supercontigs' can result in contigs from different paralogs being stitched together, potentially resulting in reduced phylogenetic resolution or misleading results. The `hybpiper_pipeline_v1_7.nf` pipeline allows the optional  flag `--nosupercontigs`. When provided, 'supercontigs' will not be constructed and only the single longest contig will be returned for each sample/gene. **Note:** In cases where your target file corresponds to mutli-exon genes with long introns, running the pipeline with the `--nosupercontigs` can dramatically reduce the total loci sequence length recovered. 
 
 
 ## Detection of putative chimeric contigs
@@ -30,3 +35,4 @@ If supplying a folder of either paired-end OR single-end reads, users can option
 
 
 [1]:http://www.usadellab.org/cms/?page=trimmomatic "Link to Trimmomatic website"
+[2]:https://github.com/mossmatters/HybPiper/wiki "Link to mossmatters HybPiper wiki"
