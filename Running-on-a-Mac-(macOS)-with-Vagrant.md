@@ -1,4 +1,4 @@
-Unfortunately, the [Singularity port][1] for OSX (https://sylabs.io/singularity-desktop-macos/) has a [bug](#singularity-for-macos-bug) that means it can’t be used with Nextflow. However, you can easily run the native Linux version of Singularity on a Mac using a [Singularity Vagrant Box][2]. This sounds a lot more complicated than it is - you can get this up and running in about 15 minutes. The general installation process is as follow.
+Unfortunately, the [Singularity port][1] for macOS has a [bug](#singularity-for-macos-bug) that means it can’t be used with Nextflow. However, you can easily run the native Linux version of Singularity on a Mac using a [Singularity Vagrant Box][2]. This sounds a lot more complicated than it is - you can get this up and running in about 15 minutes. The general installation process is as follow.
 
 1.  Install [VirtualBox for Mac][3]. This is just a standard Mac click-through install.
 2.  Install [Vagrant for Mac][4]. This is just a standard Mac click-through install.
