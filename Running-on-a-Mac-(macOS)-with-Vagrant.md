@@ -16,7 +16,7 @@ Unfortunately, the [Singularity port][1] for OSX (https://sylabs.io/singularity-
 `nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config --illumina_reads_directory /vagrant/data/04_mapped_reads_for_hybpiper/ --target_file /vagrant/data/Angiosperms353_targetSequences_sample_2.fasta`
 
 
-**NOTsE**: 
+**NOTES**: 
 
 - The same details regarding download of the Singularity container in Linux apply here i.e. if you don’t change the Nextflow config file, Nextflow will do it for you automatically the first time you run the script. Or, you could download it manually and change the config file to point towards the full path of the image. See above.
 
