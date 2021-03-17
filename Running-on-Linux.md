@@ -5,7 +5,9 @@ To run the `hybpiper_pipeline_v1_7.nf` pipeline on a Linux system, all you need 
 
     `singularity pull library://chrisjackson-pellicle/collection/hybpiper-rbgv:latest`. 
 
-3.  Download the HybPiper Nextflow pipeline and its associated config file from: [LINK]
+3.  Download the HybPiper Nextflow pipeline and its associated config file by cloning this gitgub repo using the command:
+
+    `git clone https://github.com/chrisjackson-pellicle/HybPiper-RBGV.git`.
 
 4.  Open the Nextflow config file `nextflow_hybpiper.config` and change the lines:
 
