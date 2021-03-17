@@ -37,14 +37,14 @@ Describe `--cov_cutoff <int>` flag, and pros and cons of altering the default of
 
 By default, in cases where a single SPAdes contig covering most of a target locus ***isn't*** recovered for a given sample/gene, HybPiper will attempt to reconstruct as much sequence as possible by stitching together multiple contigs corresponding to different regions of the locus. During this process is creates 'supercontigs'; see the [figure][2] at the `mossmatters` Wiki for a general overview.
 
-This approach is not without its downsides, particularly for samples that have high levels of paralogy. In such cases, creating 'supercontigs' can result in contigs from different paralogs being stitched together, resulting in 'chimeric' loci sequences. This potentially results in reduced phylogenetic resolution or misleading results. The `hybpiper_pipeline_v1_7.nf` pipeline allows the optional  flag `--nosupercontigs`. When provided, 'supercontigs' will not be constructed and only the single longest contig will be returned for each sample/gene. **Note:** In cases where your target file corresponds to multi-exon genes with long introns, running the pipeline with the `--nosupercontigs` can dramatically reduce the total loci sequence length recovered. 
+This approach is not without its downsides, particularly for samples that have high levels of paralogy. In such cases, creating 'supercontigs' can result in contigs from different paralogs being stitched together, resulting in 'chimeric' loci sequences. This potentially results in reduced phylogenetic resolution or misleading results. The `hybpiper-rbgv-pipeline.nf` pipeline allows the optional  flag `--nosupercontigs`. When provided, 'supercontigs' will not be constructed and only the single longest contig will be returned for each sample/gene. **Note:** In cases where your target file corresponds to multi-exon genes with long introns, running the pipeline with the `--nosupercontigs` can dramatically reduce the total loci sequence length recovered. 
 
 
 ## Detection of putative chimeric contigs
 
 As described [above](#running-the-pipeline-with-the---nosupercontigs-flag), HybPiper can occasionally construct chimeric sequences for a given locus by stitching together contigs corresponding to different paralogs. 
 
-The `hybpiper_pipeline_v1_7.nf` pipeline implements a (currently very rough and not very sensitive) method to detect such putative chimeras. Details, including the effect of pipeline parameters `--discordant_reads_edit_distance <int>` and `--discordant_reads_cutoff <int>`, are described [here][3].
+The `hybpiper-rbgv-pipeline.nf` pipeline implements a (currently very rough and not very sensitive) method to detect such putative chimeras. Details, including the effect of pipeline parameters `--discordant_reads_edit_distance <int>` and `--discordant_reads_cutoff <int>`, are described [here][3].
 
 After running the pipeline and recovering putative paralog sequences, all 'main' loci sequences (regardless of whether they've been flagged as putative chimeras or not), together with putative paralogs, are recovered and are available as per-target `.fasta` files in the results subfolder `11_paralogs`.
 
@@ -67,7 +67,7 @@ Describe `--merged` flag.
 
 Describe the `--num_forks <int>` flag.
 
-Describe editing the `hybpiper_v1_7.config` file to adapt the pipeline to local and HPC environments.
+Describe editing the `hybpiper-rbgv.config` file to adapt the pipeline to local and HPC environments.
 
 
 [1]:http://www.usadellab.org/cms/?page=trimmomatic "Link to Trimmomatic website"
