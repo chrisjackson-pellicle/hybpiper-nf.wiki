@@ -6,7 +6,7 @@
 - Vagrant version 2.2.14
 - ssh installed (at a command prompt, the command `where ssh` returns the installation path `C:\Windows\System32\OpenSSH\ssh.exe` on my machine)
 
-To run the pipeline on a PC (Windows), you can use a virtual machine. You can get this up and running in about 15 minutes. The general installation process is as follows.
+To run the pipeline on a PC (Windows), you can use a virtual machine running Linux Ubuntu. You can get this up and running in about 15 minutes. The general installation process is as follows.
 
 
 
