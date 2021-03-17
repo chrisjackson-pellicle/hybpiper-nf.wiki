@@ -1,4 +1,4 @@
-To run the `hybpiper_pipeline_v1_7.nf` pipeline on a Linux system, all you need to install is [Nextflow][1] (required Java version 8 or later) and [Singularity][2] version 3.2 or later (it might work with earlier versions on Singularity, but I haven’t tested it).
+To run the `hybpiper-rbgv-pipeline.nf` pipeline on a Linux system, all you need to install is [Nextflow][1] (requires Java version 8 or later) and [Singularity][2] version 3.2 or later (it might work with earlier versions on Singularity, but I haven’t tested it).
 
 1.  I’d recommend installing Singularity via the package manager [conda][3]. 
 2.  Once Singularity is installed, you can download the HybPiper Singularity container (file size 1.89 GB) using the command:
@@ -9,7 +9,7 @@ To run the `hybpiper_pipeline_v1_7.nf` pipeline on a Linux system, all you need 
 
     `git clone https://github.com/chrisjackson-pellicle/HybPiper-RBGV.git`.
 
-4.  Open the Nextflow config file `nextflow_hybpiper.config` and change the lines:
+4.  Open the Nextflow config file `hybpiper-rbgv.config` and change the lines:
 
     `container = 'library://chrisjackson-pellicle/collection/hybpiper-rbgv:latest'` 
 
@@ -31,13 +31,13 @@ To run the `hybpiper_pipeline_v1_7.nf` pipeline on a Linux system, all you need 
 
 There are further ways to customise the run to your system/HPC (details forthcoming), but you can now use the following command to view the help text for the HybPiper Nextflow pipeline:
 
-nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config
+nextflow run hybpiper-rbgv-pipeline.nf -c hybpiper-rbgv.config
 
 See full options [here][4].
 
 You could then run the pipeline using the command e.g.:
 
-    nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config --illumina_reads_directory reads_for_hybpiper --target_file Angiosperms353_targetSequences.fasta
+    nextflow run hybpiper-rbgv-pipeline.nf -c hybpiper-rbgv.config --illumina_reads_directory reads_for_hybpiper --target_file Angiosperms353_targetSequences.fasta
 
 
 [1]:https://www.nextflow.io/ "Link to Nextflow website"
