@@ -11,8 +11,8 @@
 
    ...then `namelist.txt` will contain:
 
-     79678
-     79679
+      79678
+      79679
 
 
 - **`02_reads_combined_lanes`**
