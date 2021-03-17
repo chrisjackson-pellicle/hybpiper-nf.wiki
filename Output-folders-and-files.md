@@ -1,4 +1,4 @@
-Your top-level results folder will be called `results`, unless you provided and alternative name via the `--outdir <directory_name>` option. It will contain a number of subfolders, which are described below.
+Your top-level results folder will be called `results`, unless you provided an alternative name via the `--outdir <directory_name>` option. It will contain a number of subfolders, which are described below.
 
 - **`01_namelist`**
 
