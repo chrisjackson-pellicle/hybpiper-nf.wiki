@@ -1,6 +1,7 @@
 **NOTE:** the following was tested with:
 
-- Windows 10 
+- Windows version 10.0.19041 Build 19041
+
 - VirtualBox version 6.1.8 
 - Vagrant version 2.2.14
 - ssh installed (at a command prompt, the command `where ssh` returns that installation path `C:\Windows\System32\OpenSSH\ssh.exe` on my machine)
