@@ -1,13 +1,17 @@
-
+Your top-level results folder will be called `results`, unless you provided and alternative name via the `--outdir <directory_name>` option. It will contain a number of subfolders, which are described below.
 
 - **`01_namelist`**
 
-  Contains the text file `namelist.txt`, containing a list of sample names. These names are derived from the common prefix preceding the first underscore (`_`) in your read files. For example, if your read files are named:
+  This folder contains the text file `namelist.txt`, containing a list of sample names. These names are derived from the common prefix preceding the first underscore (`_`) in your read files. For example, if your read files are named:
 
       79678_LibID81729_HF7CKAFX2_TGAATGCC-TGTCTAGT_L001_R1.fastq
       79678_LibID81729_HF7CKAFX2_TGAATGCC-TGTCTAGT_L001_R2.fastq
+      79678_LibID81729_HF7CKAFX2_TGAATGCC-TGTCTAGT_L002_R1.fastq
+      79678_LibID81729_HF7CKAFX2_TGAATGCC-TGTCTAGT_L002_R2.fastq
       79679_LibID81730_HF7CKAFX2_GCAACTAT-TCGTTGAA_L001_R1.fastq
       79679_LibID81730_HF7CKAFX2_GCAACTAT-TCGTTGAA_L001_R2.fastq
+      79679_LibID81730_HF7CKAFX2_GCAACTAT-TCGTTGAA_L002_R1.fastq
+      79679_LibID81730_HF7CKAFX2_GCAACTAT-TCGTTGAA_L002_R2.fastq
 
    ...then `namelist.txt` will contain:
 
@@ -16,6 +20,15 @@
 
 
 - **`02_reads_combined_lanes`**
+
+  This folder contains your read files, with samples run across multiple lanes concatenated into a single file. For example, given the reads set above, this folder will contain the files:
+
+      79678_combinedLanes_R1.fastq
+      79678_combinedLanes_R2.fastq
+      79679_combinedLanes_R1.fastq
+      79679_combinedLanes_R2.fastq
+
+  **NOTE:** even if your input read directory does not contain samples that have been run across multiple lanes, this folder will contain read files labeled `*combinedLanes*`. In these cases, these will simply be a re-labeling of your original files. 
 
 - **`04_processed_gene_directories`**
 
