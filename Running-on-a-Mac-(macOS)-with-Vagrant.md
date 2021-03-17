@@ -11,7 +11,7 @@ Unfortunately, the [Singularity port][1] for macOS has a [bug](#singularity-for-
 9.  In the directory containing `Vagrantfile`, type the command `vagrant up` and press enter. The first time you run this command it’ll download the appropriate Vagrant “box” containing Ubuntu 18.04 with Singularity installed. It’ll then install Nextflow, and launch the virtual machine. 
 10.  Connect to the virtual machine using the command `vagrant ssh`.
 11.  By default, the directory (eg. `hybpiper-vagrant-vm`) containing the `Vagrantfile` in your host OS (macOS) will be mounted inside the Vagrant machine at the path `/vagrant/`. So, you can create a subfolder within the directory `hybpiper-vagrant-vm` called `data` via Finder, and just drag-and-drop Nextflow scripts and read file folders into `hybpiper-vagrant-vm/data`. These will then be available in the Vagrant machine at `/vagrant/data/`.
-11.  Download the Nextflow script and associated config as per the instructions above for [Linux][6]. Put them in your OSX folder e.g. `hybpiper-vagrant-vm/data`. 
+11.  Download the Nextflow script and associated config as per the instructions above for [Linux][6]. Put them in your OSX folder e.g. `hybpiper-vagrant-vm/data`.  
 12.  Within the Vagrant machine, run the HybPiper Nextflow script! For example (depending on which folders you’ve copied your data to), you might use a command like: 
 `nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config --illumina_reads_directory /vagrant/data/04_mapped_reads_for_hybpiper/ --target_file /vagrant/data/Angiosperms353_targetSequences_sample_2.fasta`
 
