@@ -3,7 +3,7 @@
 - Windows 10 
 - VirtualBox version 6.1.8 
 - Vagrant version 2.2.14
-- ssh installed (at a command prompt, the command `where ssh` returns that installations path `C:\Windows\System32\OpenSSH\ssh.exe`)
+- ssh installed (at a command prompt, the command `where ssh` returns that installation path `C:\Windows\System32\OpenSSH\ssh.exe` on my machine)
 
 To run the pipeline on a PC (Windows), you can use a virtual machine. You can get this up and running in about 15 minutes. The general installation process is as follows.
 
