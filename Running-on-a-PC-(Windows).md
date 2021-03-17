@@ -20,8 +20,9 @@ To run the pipeline on a PC (Windows), you can use a virtual machine. You can ge
 9. In the directory containing `Vagrantfile`, type the command `vagrant up` and press enter. The first time you run this command it’ll download the appropriate Vagrant “box” containing Ubuntu 18.04 with Singularity installed. It’ll then install Nextflow, and launch the virtual machine.
 10. Connect to the virtual machine using the command `vagrant ssh`.
 11. By default, the directory (eg. `hybpiper-vagrant-vm`) containing the `Vagrantfile` in your host OS (OSX) will be mounted inside the Vagrant machine at the path `/vagrant/`. So, you can create a subfolder within the directory `hybpiper-vagrant-vm` called `data` via Finder, and just drag-and-drop Nextflow scripts and read file folders into `hybpiper-vagrant-vm/data`. These will then be available in the Vagrant machine at `/vagrant/data/`.
-12. Download the Nextflow script and associated config as per the instructions above for Linux. Put them in your Windows folder e.g. `hybpiper-vagrant-vm/data`.
-13. Within the Vagrant machine, run the HybPiper Nextflow script! For example (depending on which folders you’ve copied your data to), you might use a command like: `nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config --illumina_reads_directory /vagrant/data/04_mapped_reads_for_hybpiper/ --target_file /vagrant/data/Angiosperms353_targetSequences_sample_2.fasta`
+12. The pipeline script `hybpiper_pipeline_v1_7.nf` and its config file `hybpiper_v1_7.config` will already be in the `/home/vagrant` directory within the Vagrant machine. So you can now **run the HybPiper pipeline**! For example (depending on which folders you’ve copied your data to), you might use a command like: 
+
+     `nextflow run hybpiper_pipeline_v1_7.nf -c hybpiper_v1_7.config --illumina_reads_directory /vagrant/data/reads_for_hybpiper/ --target_file /vagrant/data/Angiosperms353_targetSequences.fasta`
 
 **NOTES:**
 
