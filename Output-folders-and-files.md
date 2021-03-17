@@ -28,7 +28,7 @@ Your top-level results folder will be called `results`, unless you provided and 
       79679_combinedLanes_R1.fastq
       79679_combinedLanes_R2.fastq
 
-  **NOTE:** even if your input read directory does not contain samples that have been run across multiple lanes, this folder will contain read files labeled `*combinedLanes*`. In these cases, these will simply be a re-labeling of your original files. 
+  **NOTE:** even if your input read directory does not contain samples that have been run across multiple lanes, this folder will contain read files labeled `*_combinedLanes_*.fastq`. In these cases, these will simply be a re-labeling of your original files. 
 
 - **`04_processed_gene_directories`**
 
