@@ -31,7 +31,7 @@ To run the `hybpiper-rbgv-pipeline.nf` pipeline on a Linux system, all you need 
 
 There are further ways to customise the run to your system/HPC (details forthcoming), but you can now use the following command to view the help text for the HybPiper Nextflow pipeline:
 
-nextflow run hybpiper-rbgv-pipeline.nf -c hybpiper-rbgv.config
+    nextflow run hybpiper-rbgv-pipeline.nf -c hybpiper-rbgv.config
 
 See full options [here][4].
 
