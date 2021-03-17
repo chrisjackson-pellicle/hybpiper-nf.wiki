@@ -31,11 +31,11 @@ To run the pipeline on a PC (Windows), you can use a virtual machine. You can ge
 
 - Once you’re done, you can view your results via command line within the Vagrant machine, or you can copy them across to the `/vagrant/data` folder so that they’re accessible via Windows/Explorer.
 
-    When done, you can exit your SSH session with the Vagrant machine using the command exit. Note that it will still be running in background, so if you want to shut it down (you won’t lose your data - it’s persistent on the Vagrant machine HDD), use the command vagrant halt. You can also use Vagrant Manager (if installed) to perform these sorts of tasks using a nice simple GUI.
+- When done, you can exit your SSH session with the Vagrant machine using the command `exit`. Note that it will still be running in background, so if you want to shut it down (you won’t lose your data - it’s persistent on the Vagrant machine HDD), use the command `vagrant halt`. You can also use Vagrant Manager (if installed) to perform these sorts of tasks using a nice simple GUI.
 
-    To restart the Vagrant machine, just move to the directory with the Vagrantfile and type vagrant up then vagrant ssh again. This will be much faster the second time round, as all downloads and installations have already been completed.
+- To restart the Vagrant machine, just move to the directory with the `Vagrantfile` and type `vagrant up` then `vagrant ssh` again. This will be much faster the second time round, as all downloads and installations have already been completed.
 
-    If you want to delete the Vagrant machine (and all the data it contains), use the command vagrant destroy, and follow the prompt. You can then simply generate a fresh machine using the vagrant up command.
+- If you want to delete the Vagrant machine (and all the data it contains), use the command `vagrant destroy`, and follow the prompt. You can then simply generate a fresh machine using the `vagrant up` command.
 
 Let me know if you run into any problems - I’m happy to help troubleshoot them with you!
 
