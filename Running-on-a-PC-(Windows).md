@@ -9,12 +9,10 @@ To run the pipeline on a PC (Windows), you can use a virtual machine. You can ge
 
 
 
-1. Install [VirtualBox for Windows][1]. This is just a standard Mac click-through install.
-
-
-    Install Vagrant for Mac. This is just a standard Mac click-through install.
-    Install a plugin for resizing the hard disk size of Vagrant machines using the command vagrant plugin install vagrant-disksize.
-    OPTIONAL: install Vagrant Manager for Mac. This program provides a handy GUI for managing Vagrant machines e.g. viewing those currently running, starting and stopping them, etc. This is just a standard Mac click-through install.
+1. Install [VirtualBox for Windows][1]. This is just a standard Windows click-through install.
+2. Install [Vagrant for Windows][2]. This is just a standard Windows click-through install.
+3. Install a plugin for resizing the hard disk size of Vagrant machines using the command `vagrant plugin install vagrant-disksize`.
+4. OPTIONAL: install Vagrant Manager for Mac. This program provides a handy GUI for managing Vagrant machines e.g. viewing those currently running, starting and stopping them, etc. This is just a standard Mac click-through install.
     Create a directory to be used for your Vagrant virtual machine e.g. mkdir hybpiper-vagrant-vm; cd hybpiper-vagrant-vm.
     Copy the provided Vagrant file into the directory you’ve created. The Vagrant file can be obtained by downloading this repo from the main page; the required file is simply called Vagrantfile. Alternatively, you can copy the content here to a text file, and save it as Vagrantfile (note the lack of file extension).
     Open Vagrantfile in a text editor, and change the line vb.memory = "5120" and vb.cpus = "4" to match the amount of RAM (here 5120 MB or 5GB) and the number of CPUs you’d like your virtual machine to have. You’ll probably want to use fewer CPUs and less RAM than available on your host machine, so that there are sufficient resources to still run macOS without bogging down. Save the file.
@@ -42,3 +40,4 @@ NOTES:
 Let me know if you run into any problems - I’m happy to help troubleshoot them with you!
 
 [1]: https://www.virtualbox.org/wiki/Downloads "Link to VirtualBox download website"
+[2]: https://www.vagrantup.com/downloads "Link to Vagrant download website"
