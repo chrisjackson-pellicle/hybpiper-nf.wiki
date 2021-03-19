@@ -83,6 +83,12 @@ Your top-level results folder will be called `results`, unless you provided an a
      |79679|NA|69914|NA|50|312|312|297|257|183|0|38|174|138|126|0|21
      |79678|NA|85096|NA|351|317|316|310|269|202|0|44|169|147|136|0|26
 
+     Note new columns in HybPiper-RBGV.
+     Note NA columns when using blastx.
+
+   - A folder for each sample e.g. `79678` containing:
+      - `79678_genes_with_supercontigs.csv`. A comma-separated-values file...
+      - `79678_supercontigs_with_discordant_reads.csv`. A comma-separated-values file...
 
 - **`07_sequences_dna`**
 
