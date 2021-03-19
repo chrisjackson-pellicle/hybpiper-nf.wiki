@@ -40,9 +40,19 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`03a_trimmomatic_logs`**
 
+   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. It contains a Trimmomatic `*.log` file for each sample. These log files record the Trimmomatic primers and run parameters, as well as the number of reads passing QC
+
 - **`03b_trimmomatic_paired_and_single_reads`**
 
+   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of paired-end read files was used a pipeline input, this folder will contain a forwards and reverse file for paired reads passing the Trimmomatic QC, and a file of orphaned reads (i.e. those reads with a mate that didn't pass QC. For example:
+
+      79678_combinedLanes_R1_forward_paired.fq
+      79678_combinedLanes_R2_reverse_paired.fq
+      79678_combinedLanes_both_unpaired.fq
+
 - **`03c_trimmomatic_single_reads`**
+
+   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag.
 
 - **`04_processed_gene_directories`**
 
