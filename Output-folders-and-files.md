@@ -75,6 +75,24 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`06_summary_stats`**
 
+  This folder contains:
+  - `stats.txt`. A tab-separated-values text file containing statistics on the HybPiper-RBGV run, output from the (modified) HybPiper script `hybpiper_stats.py`. For example:  
+
+
+     |Name|NumReads|ReadsMapped|PctOnTarget|GenesMapped|GenesWithContigs|GenesWithSeqs|GenesAt25pct|GenesAt50pct|GenesAt75pct|Genesat150pct|ParalogWarnings|GenesWithoutSupercontigs|GenesWithSupercontigs|GenesWithTrimmedSupercontigs_subset|GenesWithSupercontigSkipped|GenesWithPotentialParalogsInSupercontig
+|----|--------|-----------|-----------|-----------|----------------|-------------|------------|------------|------------|-------------|---------------|
+        79679   NA      69914   NA      350     312     312     297     257     183     0       38      174     138     126     0       21
+        79678   NA      85096   NA      351     317     316     310     269     202     0       44      169     147     136     0       26 
+
+
+|Target_name|Group|Order|Family|Species|
+|-----------|-----|-----|------|-------|
+|QUTB|Basal Eudicots|Berberidopsidales|Aextoxicaceae|Aextoxicon punctatum|
+|HAEU|Basal Eudicots|Berberidopsidales|Berberidopsidaceae|Berberidopsis beckleri|
+|IWMW|Basal Eudicots|Buxales|Buxaceae|Buxus sempervirens|
+|EHNF|Basal Eudicots|Dilleniales|Dilleniaceae|Dillenia indica|
+
+
 - **`07_sequences_dna`**
 
 - **`08_sequences_aa`**
