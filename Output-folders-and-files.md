@@ -36,11 +36,11 @@ Your top-level results folder will be called `results`, unless you provided an a
       79679_combinedLanes_R1.fastq
       79679_combinedLanes_R2.fastq
 
-  **NOTE:** even if your input read directory does not contain samples that have been run across multiple lanes, this folder will contain read files labeled `*_combinedLanes_*.fastq`. In these cases, these will simply be a re-labeling of your original files. 
+  **NOTE:** even if your input read directory does *not* contain samples that have been run across multiple lanes, this folder will contain read files labeled `*_combinedLanes_*.fastq`. In these cases, these will simply be a re-labeling of your original files. 
 
 - **`03a_trimmomatic_logs`**
 
-   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. It contains a Trimmomatic `*.log` file for each sample. These log files record the Trimmomatic primers and run parameters, as well as the number of reads passing QC. For example:
+  This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. It contains a Trimmomatic `*.log` file for each sample. These log files record the Trimmomatic primers and run parameters, as well as the number of reads passing QC. For example:
 
       TrimmomaticPE: Started with arguments:
       -phred33 -threads 10 79678_combinedLanes_R1.fastq 79678_combinedLanes_R2.fastq 79678_combinedLanes_R1_forward_paired.fq 79678_combinedLanes_R1_forward_unpaired.fq 79678_combinedLanes_R2_reverse_paired.fq 79678_combinedLanes_R2_reverse_unpaired.fq ILLUMINACLIP:TruSeq3-PE-2.fa:2:30:10:1:true LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:36
@@ -53,7 +53,7 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`03b_trimmomatic_paired_and_single_reads`**
 
-   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of paired-end read files was used a pipeline input, this folder will contain a forwards and reverse file for paired reads passing the Trimmomatic QC, and a file of orphaned reads (i.e. those reads with a mate that didn't pass QC. For example:
+  This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of paired-end read files was used a pipeline input, this folder will contain a forwards and reverse file for paired reads passing the Trimmomatic QC, and a file of orphaned reads (i.e. those reads with a mate that didn't pass QC. For example:
 
       79678_combinedLanes_R1_forward_paired.fq
       79678_combinedLanes_R2_reverse_paired.fq
@@ -61,13 +61,17 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`03c_trimmomatic_single_reads`**
 
-   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of single-end read files was used a pipeline input, this folder will contain a file of reads passing the Trimmomatic QC. For example:
+  This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of single-end read files was used a pipeline input, this folder will contain a file of reads passing the Trimmomatic QC. For example:
 
       79678__trimmed_single.fastq
 
 - **`04_processed_gene_directories`**
 
 - **`05_visualise`**
+
+  This folder contains:
+  - `seq_lengths.txt`. A tab-separated-values text file of sequence lengths for all target genes, output by the HybPiper script `get_seq_lengths.py`.
+  - `heatmap.png`. A png heatmap image showing gene recovery and length per sample, output by the HybPiper script `gene_recovery_heatmap_ggplot.R`. 
 
 - **`06_summary_stats`**
 
