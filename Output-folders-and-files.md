@@ -61,7 +61,9 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`03c_trimmomatic_single_reads`**
 
-   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag.
+   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of single-end read files was used a pipeline input, this folder will contain a file of reads passing the Trimmomatic QC. For example:
+
+      79678__trimmed_single.fastq
 
 - **`04_processed_gene_directories`**
 
