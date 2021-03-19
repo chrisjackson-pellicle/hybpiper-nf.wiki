@@ -2,6 +2,12 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`00_translated_target_file`**
 
+  This folder will only be present if you've run the pipeline with the `--translate_target_file_for_blastx` flag. It contains:
+  - file `target_file_translated.fasta`, with protein translations of your nucleotide target file sequences. **Note:** it is expected that your nucleotide target file sequences can be translated correctly in the first forwards frame. 
+  - file `translation_warnings.txt`, containing warning for nucleotide target file sequences that were either a) not a multiple of three; or b) contained stop codons in the translated protein. 
+
+
+
 - **`01_namelist`**
 
   This folder contains the text file `namelist.txt`, containing a list of sample names. These names are derived from the common prefix preceding the first underscore (`_`) in your read files. For example, if your read files are named:
