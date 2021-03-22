@@ -81,7 +81,7 @@ Your top-level results folder will be called `results`, unless you provided an a
        ...etc
   
 
-   - `<sample_name>_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports (see below). As desbribed [here][1], the HybPiper supercontig approach can sometimes concatenate contigs from different paralogs to create a locus sequence. HybPiper-RBGV has a (currently very rough) [approach][6] to detect such cases. This `.csv` file lists any such target locus that is potentially chimeric sequence, e.g.:
+   - `<sample_name>_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports (see below). As described [here][1], the HybPiper supercontig approach can sometimes concatenate contigs from different paralogs to create a locus sequence. HybPiper-RBGV has a (currently very rough) [approach][6] to detect such cases. This `.csv` file lists any such target locus that is potentially chimeric sequence, e.g.:
 
         |Sample name|Gene name |Chimera report|
         |---|---|---|
@@ -92,7 +92,7 @@ Your top-level results folder will be called `results`, unless you provided an a
 
    Each sample subfolder contains additional subfolders for each target gene. Within each gene folder HybPiper-RBGV generates the following files:
 
-   - `<sample_name>_interleaved.fastq`. Describe.
+   - `<sample_name>_interleaved.fastq`. A file of interleaved reads mapped to this target sequence, in `.fastq` format. Used if the pipeline flag `--merged` is provided. 
 
    Finally, each gene folder contains yet another subfolder, named according to the sample name. Within this subfolder, HybPiper-RBGV generates the following files:
 
