@@ -92,7 +92,11 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`07_sequences_dna`**
 
+   This folder contains a nucleotide `.fasta` file for each gene in your target file, here with the suffix `*.FNA`. Each file will contain the main nucleotide sequence selected by HybPiper for this gene for all samples (where available). These sequences are not aligned. 
+
 - **`08_sequences_aa`**
+
+   This folder contains an amino-acid `.fasta` file for each gene in your target file, here with the suffix `*.FAA`. Each file will contain a protein translation of the main nucleotide sequence selected by HybPiper for this gene for all samples (where available). These sequences are not aligned. 
 
 - **`09_sequences_intron`**
 
