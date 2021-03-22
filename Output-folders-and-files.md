@@ -69,11 +69,28 @@ Your top-level results folder will be called `results`, unless you provided an a
 
    This folder contains a subfolder for each of your samples, corresponding to the output of running the original HybPiper scripts. The contents of these folders are largely described on the original HybPiper Wiki [here][3]. Additional files produced by HybPiper-RBGV in each main sample subfolder are:
 
-   - `<sample_name>_genes_with_supercontigs.csv`. A comma-separated-values file collated from per-gene reports (see below). Contains per-gene information on whether a supercontig was created (i.e. if no single long contig existed) or not. If a supercontig approach was used to generate a locus sequence, the SPAdes contigs used are listed, along with the contig extraction coordinates required to trim overlapping contig termini when creating the supercontig. This latter process is new in HybPiper-RGBV, and is necessary to avoid adding small repeats into loci sequences which can otherwise occur in some cases (in worst-case scenarios, a HybPiper locus sequence could previously consist of two very similar contigs concatenated head to tail, resulting in a large tandem repeat).
-  
-   - `<sample_name>_supercontigs_with_discordant_reads.csv`. Describe.
+   - `<sample_name>_genes_with_supercontigs.csv`. A comma-separated-values file collated from per-gene supercontig reports (see below). Contains per-gene information on whether a supercontig was created (i.e. if no single long contig existed) or not. If a supercontig approach was used to generate a locus sequence, the SPAdes contigs used are listed, along with the contig extraction coordinates required to trim overlapping contig termini when creating the supercontig. This latter process is new in HybPiper-RGBV, and is necessary to avoid adding repeats into loci sequences which can otherwise occur in some cases (in worst-case scenarios, a HybPiper locus sequence could previously consist of two very similar contigs concatenated head to tail, resulting in a large tandem repeat). For example, the `.csv` file might contain:
 
-   Each sample subfolder contains additional subfolders for each target gene. Within in gene folder HybPiper-RBGV generates the following files:
+
+       |Sample name|Gene name |SPAdes contigs and extraction coordinates|
+       |---|---|---|
+       |79678|5426|NODE_1_length_1984_cov_17.131620 [374 1599]|NODE_2_length_639_cov_5.523132 [372 None]
+       |79678|4796|NODE_4_length_450_cov_5.361930 [98 176]|NODE_1_length_3133_cov_10.865510 [532 None]
+       |79678|6601|No supercontig created
+
+       ...etc
+  
+
+   - `<sample_name>_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports (see below). As desbribed [here][], the HybPiper supercontig approach can sometimes concatenate contigs from different paralogs to create a locus sequence. HybPiper-RBGV has a (currently very rough) [approach][] to detect such cases. This `.csv` file lists any such target locus that is potentially chimeric sequence, e.g.:
+
+        |Sample name|Gene name |Chimera report|
+        |---|---|---|
+        |79678|5426|POTENTIAL MULTIPLE PARALOGS PRESENT IN SUPERCONTIG
+        |79678|5921|POTENTIAL MULTIPLE PARALOGS PRESENT IN SUPERCONTIG
+        |79678|6036|POTENTIAL MULTIPLE PARALOGS PRESENT IN SUPERCONTIG
+
+
+   Each sample subfolder contains additional subfolders for each target gene. Within each gene folder HybPiper-RBGV generates the following files:
 
    - `<sample_name>_interleaved.fastq`. Describe.
 
