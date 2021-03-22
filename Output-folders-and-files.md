@@ -100,7 +100,11 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`09_sequences_intron`**
 
+   Placeholder.
+
 - **`10_sequences_supercontig`**
+
+   Placeholder.
 
 - **`11_paralogs`**
 
@@ -118,3 +122,7 @@ Your top-level results folder will be called `results`, unless you provided an a
    Note that the text following a space in the fasta headers (e.g. `NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471`) corresponds to the sequence description, and is not part of the sequence name. It includes the SPAdes contig name, and details from Exonerate searches conducted as part of the HybPiper pipeline. You can ignore this information in this case. 
 
 - **`12_paralogs_noChimeras`**
+
+  As described [here][1], this folder contains the same files/sequences as found in folder `11_paralogs`, but with putative chimeric sequences removed.
+
+[1]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#detection-of-putative-chimeric-contigs "Link to Additional-pipeline-features-and-detail Wiki sub-heading"
