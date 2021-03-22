@@ -72,7 +72,7 @@ Describe the `--num_forks <int>` flag.
 
 The config file associated with the `hybpiper-rbgv-pipeline.nf` script can be adapted to suit the computing resources available on your local machine, and it can also be used to specify resource requests when running the pipeline and submitting jobs via a scheduling system such as SLURM. **Note** that this is a feature of Nextflow and applies to all Nextflow scripts as described [here][4]. This can be achieved by defining `profiles` in the config file; the `hybpiper-rbgv.config` file provided has the profiles `standard` and `slurm`. 
 
-By default, if you run the `hybpiper-rbgv-pipeline.nf` script without specifying a profile (e.g. using the paramter `-profile slurm`), Nextflow will use the profile `standard`. If you open the `hybpiper-rbgv.config` in a text editor and find the definition of the `standard` profile (line beginned with `standard {`), you'll see it's possible to specify resources for each Nextflow `process` that is defined in the `hybpiper-rbgv-pipeline.nf` script. For example:
+By [default][6], if you run the `hybpiper-rbgv-pipeline.nf` script without specifying a profile (e.g. using the paramter `-profile slurm`), Nextflow will use the profile `standard`. If you open the `hybpiper-rbgv.config` in a text editor and find the definition of the `standard` profile (line beginned with `standard {`), you'll see it's possible to specify resources for each Nextflow `process` that is defined in the `hybpiper-rbgv-pipeline.nf` script. For example:
 
      standard {
              process {
@@ -90,17 +90,31 @@ By default, if you run the `hybpiper-rbgv-pipeline.nf` script without specifying
                      maxRetries = 3
                  ...etc
 
-Here, you can see that there are specific resources allocated to the processes `reads_first_with_unpaired` and `summary_stats`. As you might expect (and can view by opening the `hybpiper-rbgv-pipeline.nf` script in a text editor), these processes run the HybPiper scripts `reads_first.py` and `hybpiper_stats.py`, respectively. If editing the `standard` profile to better suit the resources on you local machine, they main values to change will be the number of cpus  and the memory (RAM). 
+Here, you can see that there are specific resources allocated to the processes `reads_first_with_unpaired` and `summary_stats`. As you might expect (and can directly view by opening the `hybpiper-rbgv-pipeline.nf` script in a text editor), these processes run the HybPiper scripts `reads_first.py` and `hybpiper_stats.py`, respectively. If editing the `standard` profile to better suit the resources on your local machine, the main values to change will be the number of **cpus**  and the **memory** (RAM). 
 
+If you look at the `slurm` profile:
 
-Here, for example, there is a Nextflow process that runs read_first.py single-end reads only, called `
+     slurm {
+        process {
+            withName: reads_first_with_unpaired{
+                cpus = { 30 * task.attempt }
+                memory = { 30.GB * task.attempt }
+                errorStrategy  = { task.exitStatus in 137..141 ? 'retry' : 'terminate' }
+                maxRetries = 3
+                time = '24h'
+            }
+     ...etc
+
+...you'll see there's an extra important parameter: **time**. Most HPC scheduling systems require the user to specify a desired wall-time; you might need a bit of trial and error to work out the appropriate time requests for you given dataset and the wall-time limits of your HPC. Other options can also be specified as described in the Nextflow documentation [here][5]. 
  
 
 
-Describe editing the `hybpiper-rbgv.config` file to adapt the pipeline to local and HPC environments.
+
 
 
 [1]:http://www.usadellab.org/cms/?page=trimmomatic "Link to Trimmomatic website"
 [2]:https://github.com/mossmatters/HybPiper/wiki "Link to mossmatters HybPiper wiki"
 [3]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Detecting-putative-chimeric-loci-sequences "Link to method description for detecting putative chimeras"
-[4]: https://www.nextflow.io/docs/latest/config.html#process-selectors "Link to Nextflow config process resource documentation"
+[4]:https://www.nextflow.io/docs/latest/config.html#process-selectors "Link to Nextflow config process resource documentation"
+[5]:https://www.nextflow.io/docs/latest/executor.html#executors "Link to Nextflow executor documentation"
+[6]:https://www.nextflow.io/docs/latest/config.html?highlight=profile#config-profiles "Link to Nextflow profile documentation"
