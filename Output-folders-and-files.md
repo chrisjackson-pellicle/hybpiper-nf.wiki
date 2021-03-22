@@ -81,7 +81,7 @@ Your top-level results folder will be called `results`, unless you provided an a
        ...etc
   
 
-   - `<sample_name>_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports (see below). As desbribed [here][], the HybPiper supercontig approach can sometimes concatenate contigs from different paralogs to create a locus sequence. HybPiper-RBGV has a (currently very rough) [approach][] to detect such cases. This `.csv` file lists any such target locus that is potentially chimeric sequence, e.g.:
+   - `<sample_name>_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports (see below). As desbribed [here][1], the HybPiper supercontig approach can sometimes concatenate contigs from different paralogs to create a locus sequence. HybPiper-RBGV has a (currently very rough) [approach][6] to detect such cases. This `.csv` file lists any such target locus that is potentially chimeric sequence, e.g.:
 
         |Sample name|Gene name |Chimera report|
         |---|---|---|
@@ -107,7 +107,7 @@ Your top-level results folder will be called `results`, unless you provided an a
 
   This folder contains:
   - `seq_lengths.txt`. A tab-separated-values text file of sequence lengths for all target genes, output by the HybPiper script `get_seq_lengths.py`.
-  - `heatmap.png`. A png heatmap image showing gene recovery and length per sample, output by the HybPiper script `gene_recovery_heatmap_ggplot.R`. 
+  - `heatmap.png`. A heatmap image in `.png` format showing gene recovery and length per sample, output by the HybPiper script `gene_recovery_heatmap_ggplot.R`. 
 
 - **`06_summary_stats`**
 
@@ -171,3 +171,4 @@ Your top-level results folder will be called `results`, unless you provided an a
 [3]: https://github.com/mossmatters/HybPiper/wiki#results-and-output-files "Link to original HybPiper Wiki entry results-and-output-files"
 [4]: https://github.com/mossmatters/HybPiper/wiki/Introns "Link to original HybPiper Wiki entry Introns"
 [5]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences "Link to original HybPiper Wiki entry retrieving-sequences"
+[6]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Detecting-putative-chimeric-loci-sequences "Link to Wiki entry Detecting-putative-chimeric-loci-sequences"
