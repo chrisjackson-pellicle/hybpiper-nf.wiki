@@ -160,7 +160,7 @@ Your top-level results folder will be called `results`, unless you provided an a
        >79678.1 NODE_2_length_1636_cov_16.651700,UMUL-7324,13,231,88.07,(-),1400,453
        GTCCGATATGCTGGAAGATGGTTCGAGGTAGCTTCCCTTAAACGTGGGTTTGCTGGT...
   
-   Note that the text following a space in the fasta headers (e.g. `NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471`) corresponds to the sequence description, and is not part of the sequence name. It includes the SPAdes contig name, and details from Exonerate searches conducted as part of the HybPiper pipeline. You can ignore this information in this case. 
+   Note that the text following the space in the fasta headers (e.g. `NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471`) corresponds to the sequence description, and is not part of the sequence name. It includes the SPAdes contig name, and details from Exonerate searches conducted as part of the HybPiper pipeline. You can ignore this information in this case. 
 
 - **`12_paralogs_noChimeras`**
 
