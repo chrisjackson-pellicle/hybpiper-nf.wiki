@@ -51,7 +51,11 @@ After running the pipeline and recovering putative paralog sequences, all 'main'
 The results subfolder `12_paralogs_noChimeras` contains the same data as folder `11_paralogs`, except that putative chimeric sequences have been removed.
 
 
-## Adjusting sensitivity of paralog detection
+## Adjusting paralog detection settings
+
+HybPiper performs a rough test for the presence of paralogs in a SPAdes assembly for a given sample and gene. It does this by searching for more than one contig matching a given target file reference, as long as the contig is greater than 75% of the reference length, as described [here][8] (note that that Wiki states 85%, but this value is hard-coded as 75% in the default HybPiper code (see exonerate_hits.py [here][9]). 
+
+The `hybpiper-rbgv-pipeline.nf` pipeline allows this percentage cut-off to be specified using the `--paralog_warning_min_len_percent <decimal>` parameter. The default value is 0.75.    
 
 Describe default method.
 
@@ -113,3 +117,5 @@ By [default][7], Nextflow will try to run as many processes in parallel as possi
 [5]:https://www.nextflow.io/docs/latest/executor.html#executors "Link to Nextflow executor documentation"
 [6]:https://www.nextflow.io/docs/latest/config.html?highlight=profile#config-profiles "Link to Nextflow profile documentation"
 [7]:https://www.nextflow.io/docs/latest/process.html?highlight=maxforks#maxforks "Link to Nextflow maxforks documentation"
+[8]:https://github.com/mossmatters/HybPiper/wiki/Paralogs "Link top original HybPiper Wiki entry Paralogs"
+[9]:https://github.com/mossmatters/HybPiper/blob/2118bb27756e345f1d829deb4ebdb4498ae5ae8d/exonerate_hits.py#L459 "Link to original HybPiper exonerate_hits.py code"
