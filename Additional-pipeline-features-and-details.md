@@ -10,9 +10,11 @@ If supplying a folder of either paired-end OR single-end reads, users can option
 
       ILLUMINACLIP:TruSeq3-PE-2.fa:2:30:10:1:true LEADING:3 TRAILING:3  SLIDINGWINDOW:4:20 MINLEN:36
 
-      For paired-end reads OR
+   ...for paired-end reads OR
 
       ILLUMINACLIP:TruSeq3-SE.fa:2:30:10:1:true LEADING:3 TRAILING:3  SLIDINGWINDOW:4:20 MINLEN:36
+
+   ---for single-end reads.
 
 - These parameters can be changed using the `hybpiper_pipeline_v1_7.nf` pipeline options:
 
