@@ -74,15 +74,15 @@ Your top-level results folder will be called `results`, unless you provided an a
 
    Each sample subfolder contains additional subfolders for each target gene. Within in gene folder HybPiper-RBGV generates the following files:
 
-   -`<sample_name>_interleaved.fastq`. Describe.
-   
+   - `<sample_name>_interleaved.fastq`. Describe.
+
    Finally, each gene folder contains yet another subfolder, named according to the sample name. Within this subfolder, HybPiper-RBGV generates the following files:
 
-   -`CJJ_supercontig.fasta`. Describe and rename to RBGV_supercontig.fasta.
-   -`CJJ_supercontig_properPair.sam`. Describe and rename to RBGV_supercontig_properPair.sam.
-   -`CJJ_supercontig.sam`. Describe and rename to RBGV_supercontig.sam.
-   -`diagnostic_reads.sam`. Describe and rename to RBGV_diagnostic_reads.sam.
-   -`genes_with_supercontigs.csv`. Describe and rename to RBGV_genes_with_supercontigs.csv.
+   - `CJJ_supercontig.fasta`. Describe and rename to RBGV_supercontig.fasta.
+   - `CJJ_supercontig_properPair.sam`. Describe and rename to RBGV_supercontig_properPair.sam.
+   - `CJJ_supercontig.sam`. Describe and rename to RBGV_supercontig.sam.
+   - `diagnostic_reads.sam`. Describe and rename to RBGV_diagnostic_reads.sam.
+   - `genes_with_supercontigs.csv`. Describe and rename to RBGV_genes_with_supercontigs.csv.
 
 
 - **`05_visualise`**
