@@ -57,10 +57,6 @@ HybPiper performs a rough test for the presence of paralogs in a SPAdes assembly
 
 The `hybpiper-rbgv-pipeline.nf` pipeline allows this percentage cut-off to be specified using the `--paralog_warning_min_len_percent <decimal>` parameter. The default value is 0.75.    
 
-Describe default method.
-
-Describe `--paralog_warning_min_len_percent` flag.
-
 ## Merging reads prior to SPAdes assembly
 
 Describe use case with short library insert size.
