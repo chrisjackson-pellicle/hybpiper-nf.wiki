@@ -65,12 +65,7 @@ Describe `--merged` flag.
 
 ## Managing computing resources
 
-Describe the `--num_forks <int>` flag.
-
-
-**Editing the `hybpiper-rbgv.config` file**
-
-The config file associated with the `hybpiper-rbgv-pipeline.nf` script can be adapted to suit the computing resources available on your local machine, and it can also be used to specify resource requests when running the pipeline and submitting jobs via a scheduling system such as SLURM. **Note** that this is a feature of Nextflow and applies to all Nextflow scripts as described [here][4]. This can be achieved by defining `profiles` in the config file; the `hybpiper-rbgv.config` file provided has the profiles `standard` and `slurm`. 
+The config file `hybpiper-rbgv.config` can be edited to suit the computing resources available on your local machine, and it can also be used to specify resource requests when running the pipeline and submitting jobs via a scheduling system such as SLURM. **Note** that this is a feature of Nextflow and applies to all Nextflow scripts as described [here][4]. This can be achieved by defining `profiles` in the config file; the `hybpiper-rbgv.config` file provided has the profiles `standard` and `slurm`. 
 
 By [default][6], if you run the `hybpiper-rbgv-pipeline.nf` script without specifying a profile (e.g. using the paramter `-profile slurm`), Nextflow will use the profile `standard`. If you open the `hybpiper-rbgv.config` in a text editor and find the definition of the `standard` profile (line beginned with `standard {`), you'll see it's possible to specify resources for each Nextflow `process` that is defined in the `hybpiper-rbgv-pipeline.nf` script. For example:
 
