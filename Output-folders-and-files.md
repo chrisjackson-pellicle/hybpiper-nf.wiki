@@ -67,6 +67,10 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`04_processed_gene_directories`**
 
+   This folder contains a subfolder for each of your samples, corresponding to the output of running the original HybPiper scripts. The contents of these folders is largely described on the original HybPiper Wiki [here][3]. Additional files produced by HybPiper_RBGV are:
+   - *Placeholder*. Describe. 
+   - *Placeholder*. Describe.
+
 - **`05_visualise`**
 
   This folder contains:
@@ -106,12 +110,11 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`09_sequences_intron`**
 
-   Placeholder.
+   This folder contains ~*.intron.fasta` files for each gene in your target file. Each file contains putative introns from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `intron`. Manually review and use with caution.
 
 - **`10_sequences_supercontig`**
 
-   Placeholder.
-
+   This folder contains ~*.supercontig.fasta` files for each gene in your target file. Each file contains a 'supercontig' from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `supercontig`. Manually review and use with caution.
 - **`11_paralogs`**
 
    This folder contains a nucleotide `*.paralogs.fasta` file for each gene in your target file. Each file contains the same sequences found in folder `07_sequences_dna`, along with any additional sequences that HybPiper has flagged as putative paralogs. If such putative paralogs are present for a given sample, the `.fasta` header of the 'main' sequence selected by HybPiper will contain the suffix `.main`, whereas paralog sequence header will have the suffix `.0`, `.1` etc. For example:
@@ -133,3 +136,6 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 [1]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#detection-of-putative-chimeric-contigs "Link to Additional-pipeline-features-and-detail Wiki sub-heading"
 [2]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics "Link to original HybPiper tutorial"
+[3]: https://github.com/mossmatters/HybPiper/wiki#results-and-output-files "Link to original HybPiper Wiki entry results-and-output-files"
+[4]: https://github.com/mossmatters/HybPiper/wiki/Introns "Link to original HybPiper Wiki entry Introns"
+[5]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences "Link to original HybPiper Wiki entry retrieving-sequences"
