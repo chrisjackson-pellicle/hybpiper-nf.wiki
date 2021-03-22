@@ -79,7 +79,9 @@ By [default][6], if you run the `hybpiper-rbgv-pipeline.nf` script without speci
                      errorStrategy  = { task.exitStatus in 137..141 ? 'retry' : 'terminate' }
                      maxRetries = 3
                  }
+
                  ...(some processes not shown)...
+
                  withName: summary_stats {
                      cpus = { 1 * task.attempt }
                      memory = { 1.GB * task.attempt }
@@ -87,7 +89,7 @@ By [default][6], if you run the `hybpiper-rbgv-pipeline.nf` script without speci
                      maxRetries = 3
                  ...etc
 
-Here, you can see that there are specific resources allocated to the processes `reads_first_with_unpaired` and `summary_stats`. As you might expect (and can directly view by opening the `hybpiper-rbgv-pipeline.nf` script in a text editor), these processes run the HybPiper scripts `reads_first.py` and `hybpiper_stats.py`, respectively. If editing the `standard` profile to better suit the resources on your local machine, the main values to change will be the number of **cpus**  and the **memory** (RAM). 
+Here, you can see that there are specific resources allocated to the processes `reads_first_with_unpaired` and `summary_stats`. As you might expect (and can directly view by opening the `hybpiper-rbgv-pipeline.nf` script in a text editor), these processes execute the HybPiper scripts `reads_first.py` and `hybpiper_stats.py`, respectively. If you are editing the `standard` profile to better suit the resources on your local machine, the main values to change will be the number of **cpus**  and the **memory** (RAM). 
 
 If you look at the `slurm` profile:
 
