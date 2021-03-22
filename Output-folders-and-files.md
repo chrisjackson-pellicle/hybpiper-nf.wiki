@@ -4,7 +4,7 @@ Your top-level results folder will be called `results`, unless you provided an a
 
   This folder will only be present if you've run the pipeline with the `--translate_target_file_for_blastx` flag. It contains the files:
   - `target_file_translated.fasta`. A fasta file with protein translations of your nucleotide target file sequences. **Note:** it is expected that your nucleotide target file sequences can be translated correctly in the first forwards frame. 
-  - `translation_warnings.txt`. A text file containing warnings for nucleotide target file sequences that either a) were not a multiple of three; or b) contained stop codons in the translated protein. 
+  - `translation_warnings.txt`. A text file containing warnings for nucleotide target file sequences that either a) were not a multiple of three and hence did not comprise complete codons only; or b) contained stop codons in the translated protein. 
 
 
 
