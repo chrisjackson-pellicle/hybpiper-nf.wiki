@@ -83,7 +83,13 @@ Your top-level results folder will be called `results`, unless you provided an a
      |79679|NA|69914|NA|50|312|312|297|257|183|0|38|174|138|126|0|21
      |79678|NA|85096|NA|351|317|316|310|269|202|0|44|169|147|136|0|26
 
-     Note new columns in HybPiper-RBGV.
+     Most of the columns in the table are described in the original HybPiper tutorial [here][2]. Columns that are new to HybPiper-RBGV are:
+     - *GenesWithoutSupercontigs*. Describe. 
+     - *GenesWithSupercontigs*. Describe. 
+     - *GenesWithTrimmedSupercontigs_subset*. Describe. 
+     - *GenesWithSupercontigSkipped*. Describe. 
+     - *GenesWithPotentialParalogsInSupercontig*. Describe. 
+
      Note NA columns when using blastx.
 
    - A folder for each sample e.g. `79678` containing:
@@ -126,3 +132,4 @@ Your top-level results folder will be called `results`, unless you provided an a
   As described [here][1], this folder contains the same files/sequences as found in folder `11_paralogs`, but with putative chimeric sequences removed.
 
 [1]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#detection-of-putative-chimeric-contigs "Link to Additional-pipeline-features-and-detail Wiki sub-heading"
+[2]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics "Link to original HybPiper tutorial"
