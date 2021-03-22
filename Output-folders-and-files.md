@@ -92,16 +92,29 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`07_sequences_dna`**
 
-   This folder contains a nucleotide `.fasta` file for each gene in your target file, here with the suffix `*.FNA`. Each file will contain the main nucleotide sequence selected by HybPiper for this gene for all samples (where available). These sequences are not aligned. 
+   This folder contains a nucleotide `.fasta` file for each gene in your target file, here with the suffix `*.FNA`. Each file contains the 'main' nucleotide sequence selected by HybPiper for this gene for all samples (where available). These sequences are not aligned. 
 
 - **`08_sequences_aa`**
 
-   This folder contains an amino-acid `.fasta` file for each gene in your target file, here with the suffix `*.FAA`. Each file will contain a protein translation of the main nucleotide sequence selected by HybPiper for this gene for all samples (where available). These sequences are not aligned. 
+   This folder contains an amino-acid `.fasta` file for each gene in your target file, here with the suffix `*.FAA`. Each file contains a protein translation of the 'main' nucleotide sequence selected by HybPiper for this gene for all samples (where available). These sequences are not aligned. 
 
 - **`09_sequences_intron`**
 
 - **`10_sequences_supercontig`**
 
 - **`11_paralogs`**
+
+   This folder contains a nucleotide `*.paralogs.fasta` file for each gene in your target file. Each file contains the same sequences found in folder `07_sequences_dna`, along with any additional sequences that HybPiper has flagged as putative paralogs. If such putative paralogs are present for a given sample, the `.fasta` header of the 'main' sequence selected by HybPiper will contain the suffix `.main`, whereas paralog sequence header will have the suffix `.0`, `.1` etc. For example:
+
+       >79679.0 NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471
+       ATGATGATGTGAGGTATGAGTGTGAAGAACTTTGATCCAGTCCGACATGCTGGAAGA...
+       >79679.main NODE_2_length_1613_cov_13.093099,UMUL-7324,0,231,93.07,(+),171,1229
+       ATGATGATGAGAGGTATGAGTGTGAAGAACTTTGATCCAGTCCGATATTCTGGGAGA...
+       >79678.main NODE_1_length_1937_cov_18.187097,UMUL-7324,0,231,92.21,(+),372,1431
+       ATGATGATGAGAGGTATGAGTGTGAAGAACTTTGATCCAGTCCGATATTCTGGGAGA...
+       >79678.1 NODE_2_length_1636_cov_16.651700,UMUL-7324,13,231,88.07,(-),1400,453
+       GTCCGATATGCTGGAAGATGGTTCGAGGTAGCTTCCCTTAAACGTGGGTTTGCTGGT...
+  
+   Note that the text following a space in the fasta headers (e.g. `NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471`) corresponds to the sequence description, and is not part of the sequence name. It includes the SPAdes contig name, and details from Exonerate searches conducted as part of the HybPiper pipeline. You can ignore this information in this case. 
 
 - **`12_paralogs_noChimeras`**
