@@ -110,11 +110,11 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`09_sequences_intron`**
 
-   This folder contains `*.intron.fasta` files for each gene in your target file. Each file contains putative introns from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `intron`. Manually review and use with caution.
+   If the pipeline was run with the `--run_intronerate` flag, this folder contains `*.intron.fasta` files for each gene in your target file. Each file contains putative introns from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `intron`. Manually review and use with caution.
 
 - **`10_sequences_supercontig`**
 
-   This folder contains `*.supercontig.fasta` files for each gene in your target file. Each file contains a 'supercontig' from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `supercontig`. Manually review and use with caution.
+   If the pipeline was run with the `--run_intronerate` flag, this folder contains `*.supercontig.fasta` files for each gene in your target file. Each file contains a 'supercontig' from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `supercontig`. Manually review and use with caution.
 - **`11_paralogs`**
 
    This folder contains a nucleotide `*.paralogs.fasta` file for each gene in your target file. Each file contains the same sequences found in folder `07_sequences_dna`, along with any additional sequences that HybPiper has flagged as putative paralogs. If such putative paralogs are present for a given sample, the `.fasta` header of the 'main' sequence selected by HybPiper will contain the suffix `.main`, whereas paralog sequence header will have the suffix `.0`, `.1` etc. For example:
