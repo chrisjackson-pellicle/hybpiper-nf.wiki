@@ -37,7 +37,7 @@ Describe `--cov_cutoff <int>` flag, and pros and cons of altering the default of
 
 By default, in cases where a single SPAdes contig covering most of a target locus ***isn't*** recovered for a given sample/gene, HybPiper will attempt to reconstruct as much sequence as possible by stitching together multiple contigs corresponding to different regions of the locus. During this process is creates 'supercontigs'; see the [figure][2] at the `mossmatters` Wiki for a general overview.
 
-This approach is not without its downsides, particularly for samples that have high levels of paralogy. In such cases, creating 'supercontigs' can result in contigs from different paralogs being stitched together, resulting in 'chimeric' loci sequences. This potentially results in reduced phylogenetic resolution or misleading results. The `hybpiper-rbgv-pipeline.nf` pipeline allows the optional  flag `--nosupercontigs`. When provided, 'supercontigs' will not be constructed and only the single longest contig will be returned for each sample/gene. **Note:** In cases where your target file corresponds to multi-exon genes with long introns, running the pipeline with the `--nosupercontigs` can dramatically reduce the total loci sequence length recovered. 
+This approach is not without its downsides, particularly for samples that have high levels of paralogy. In such cases, creating 'supercontigs' can result in contigs from different paralogs being stitched together, resulting in 'chimeric' locus sequences. This potentially results in reduced phylogenetic resolution or misleading results. The `hybpiper-rbgv-pipeline.nf` pipeline provides the optional  flag `--nosupercontigs`. When used, 'supercontigs' will not be constructed and only the single longest contig will be returned for each sample/gene. **Note:** In cases where your target file corresponds to multi-exon genes with long introns, running the pipeline with the `--nosupercontigs` can dramatically reduce the total loci sequence length recovered. 
 
 
 ## Detection of putative chimeric contigs
@@ -67,9 +67,40 @@ Describe `--merged` flag.
 
 Describe the `--num_forks <int>` flag.
 
+
+**Editing the `hybpiper-rbgv.config` file**
+
+The config file associated with the `hybpiper-rbgv-pipeline.nf` script can be adapted to suit the computing resources available on your local machine, and it can also be used to specify resource requests when running the pipeline and submitting jobs via a scheduling system such as SLURM. **Note** that this is a feature of Nextflow and applies to all Nextflow scripts as described [here][4]. This can be achieved by defining `profiles` in the config file; the `hybpiper-rbgv.config` file provided has the profiles `standard` and `slurm`. 
+
+By default, if you run the `hybpiper-rbgv-pipeline.nf` script without specifying a profile (e.g. using the paramter `-profile slurm`), Nextflow will use the profile `standard`. If you open the `hybpiper-rbgv.config` in a text editor and find the definition of the `standard` profile (line beginned with `standard {`), you'll see it's possible to specify resources for each Nextflow `process` that is defined in the `hybpiper-rbgv-pipeline.nf` script. For example:
+
+     standard {
+             process {
+                 withName: reads_first_with_unpaired{
+                     cpus = { 2 * task.attempt }
+                     memory = { 2.GB * task.attempt }
+                     errorStrategy  = { task.exitStatus in 137..141 ? 'retry' : 'terminate' }
+                     maxRetries = 3
+                 }
+                 ...(some processes not shown)...
+                 withName: summary_stats {
+                     cpus = { 1 * task.attempt }
+                     memory = { 1.GB * task.attempt }
+                     errorStrategy  = { task.exitStatus in 137..143 ? 'retry' : 'terminate' }
+                     maxRetries = 3
+                 ...etc
+
+Here, you can see that there are specific resources allocated to the processes `reads_first_with_unpaired` and `summary_stats`. As you might expect (and can view by opening the `hybpiper-rbgv-pipeline.nf` script in a text editor), these processes run the HybPiper scripts `reads_first.py` and `hybpiper_stats.py`, respectively. If editing the `standard` profile to better suit the resources on you local machine, they main values to change will be the number of cpus  and the memory (RAM). 
+
+
+Here, for example, there is a Nextflow process that runs read_first.py single-end reads only, called `
+ 
+
+
 Describe editing the `hybpiper-rbgv.config` file to adapt the pipeline to local and HPC environments.
 
 
 [1]:http://www.usadellab.org/cms/?page=trimmomatic "Link to Trimmomatic website"
 [2]:https://github.com/mossmatters/HybPiper/wiki "Link to mossmatters HybPiper wiki"
 [3]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Detecting-putative-chimeric-loci-sequences "Link to method description for detecting putative chimeras"
+[4]: https://www.nextflow.io/docs/latest/config.html#process-selectors "Link to Nextflow config process resource documentation"
