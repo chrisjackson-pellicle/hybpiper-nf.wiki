@@ -69,7 +69,8 @@ Your top-level results folder will be called `results`, unless you provided an a
 
    This folder contains a subfolder for each of your samples, corresponding to the output of running the original HybPiper scripts. The contents of these folders are largely described on the original HybPiper Wiki [here][3]. Additional files produced by HybPiper-RBGV in each main sample subfolder are:
 
-   - `<sample_name>_genes_with_supercontigs.csv`. Describe. 
+   - `<sample_name>_genes_with_supercontigs.csv`. A comma-separated-values file collated from per-gene reports (see below). Contains per-gene information on whether a supercontig was created (i.e. if no single long contig existed) or not. If a supercontig approach was used to generate a locus sequence, the SPAdes contigs used are listed, along with the contig extraction coordinates required to trim overlapping contig termini when creating the supercontig. This latter process is new in HybPiper-RGBV, and is necessary to avoid adding small repeats into loci sequences which can otherwise occur in some cases (in worst-case scenarios, a HybPiper locus sequence could previously consist of two very similar contigs concatenated head to tail, resulting in a large tandem repeat).
+  
    - `<sample_name>_supercontigs_with_discordant_reads.csv`. Describe.
 
    Each sample subfolder contains additional subfolders for each target gene. Within in gene folder HybPiper-RBGV generates the following files:
