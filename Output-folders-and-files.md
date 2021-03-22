@@ -63,13 +63,27 @@ Your top-level results folder will be called `results`, unless you provided an a
 
   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of single-end read files was used a pipeline input, this folder will contain a file of reads passing the Trimmomatic QC. For example:
 
-      79678__trimmed_single.fastq
+      79678_trimmed_single.fastq
 
 - **`04_processed_gene_directories`**
 
-   This folder contains a subfolder for each of your samples, corresponding to the output of running the original HybPiper scripts. The contents of these folders is largely described on the original HybPiper Wiki [here][3]. Additional files produced by HybPiper_RBGV are:
-   - *Placeholder*. Describe. 
-   - *Placeholder*. Describe.
+   This folder contains a subfolder for each of your samples, corresponding to the output of running the original HybPiper scripts. The contents of these folders are largely described on the original HybPiper Wiki [here][3]. Additional files produced by HybPiper-RBGV in each main sample subfolder are:
+
+   - `<sample_name>_genes_with_supercontigs.csv`. Describe. 
+   - `<sample_name>_supercontigs_with_discordant_reads.csv`. Describe.
+
+   Each sample subfolder contains additional subfolders for each target gene. Within in gene folder HybPiper-RBGV generates the following files:
+
+   -`<sample_name>_interleaved.fastq`. Describe.
+   
+   Finally, each gene folder contains yet another subfolder, named according to the sample name. Within this subfolder, HybPiper-RBGV generates the following files:
+
+   -`CJJ_supercontig.fasta`. Describe and rename to RBGV_supercontig.fasta.
+   -`CJJ_supercontig_properPair.sam`. Describe and rename to RBGV_supercontig_properPair.sam.
+   -`CJJ_supercontig.sam`. Describe and rename to RBGV_supercontig.sam.
+   -`diagnostic_reads.sam`. Describe and rename to RBGV_diagnostic_reads.sam.
+   -`genes_with_supercontigs.csv`. Describe and rename to RBGV_genes_with_supercontigs.csv.
+
 
 - **`05_visualise`**
 
