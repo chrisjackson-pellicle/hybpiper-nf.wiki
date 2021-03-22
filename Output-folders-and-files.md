@@ -92,7 +92,7 @@ Your top-level results folder will be called `results`, unless you provided an a
 
    Each sample subfolder contains additional subfolders for each target gene. Within each gene folder HybPiper-RBGV generates the following files:
 
-   - `<sample_name>_interleaved.fastq`. A file of interleaved reads mapped to this target sequence, in `.fastq` format. Used if the pipeline flag `--merged` is provided. 
+   - `<sample_name>_interleaved.fastq`. A file of interleaved paired-end reads mapped to this target sequence, in `.fastq` format. Used if the pipeline flag `--merged` is provided. 
 
    Finally, each gene folder contains yet another subfolder, named according to the sample name. Within this subfolder, HybPiper-RBGV generates the following files:
 
