@@ -107,8 +107,7 @@ If you look at the `slurm` profile:
 
 ...you'll see there's an extra important parameter: **time**. Most HPC scheduling systems require the user to specify a desired wall-time; you might need a bit of trial and error to work out the appropriate time requests for you given dataset and the wall-time limits of your HPC. Other options can also be specified as described in the Nextflow documentation [here][5]. 
  
-
-
+By [default][7], Nextflow will try to run as many processes in parallel as possible, equal to the number of CPU cores available minus 1. For example, if you provide read forward and reverse read files for 10 samples, the process `reads_first_with_unpaired` will be launched in parallel for each sample if computing resources allow. If you want to limit this behaviour (e.g. to keep some computing resources free for other tasks), use the `hybpiper-rbgv-pipeline.nf` parameter `--num_forks <int>`. For example, if you provide the parameter `--num_forks 2`, only two process 'instances' will be run for `reads_first_with_unpaired` in parallel (each instance using 2 cpus and 2GB RAM if you're using the unaltered `standard` profile).  
 
 
 
@@ -118,3 +117,4 @@ If you look at the `slurm` profile:
 [4]:https://www.nextflow.io/docs/latest/config.html#process-selectors "Link to Nextflow config process resource documentation"
 [5]:https://www.nextflow.io/docs/latest/executor.html#executors "Link to Nextflow executor documentation"
 [6]:https://www.nextflow.io/docs/latest/config.html?highlight=profile#config-profiles "Link to Nextflow profile documentation"
+[7]:https://www.nextflow.io/docs/latest/process.html?highlight=maxforks#maxforks "Link to Nextflow maxforks documentation"
