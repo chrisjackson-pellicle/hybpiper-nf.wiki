@@ -132,8 +132,8 @@ Your top-level results folder will be called `results`, unless you provided an a
      Note: When mapping reads to targets using BLASTx instead of BWA, HybPiper currently doesn't generate values for the `NumReads` or `PctOnTarget` columns, and will display `NA` instead.
 
    - A folder for each sample e.g. `79678` containing:
-      - `79678_genes_with_supercontigs.csv`. A comma-separated-values file...
-      - `79678_supercontigs_with_discordant_reads.csv`. A comma-separated-values file...
+      - `79678_genes_with_supercontigs.csv`. A comma-separated-values file collated from per-gene supercontig reports. See above for a more complete description. 
+      - `79678_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports. See above for a more complete description.
 
 
 - **`07_sequences_dna`**
