@@ -92,7 +92,7 @@ Your top-level results folder will be called `results`, unless you provided an a
 
    Each sample subfolder contains additional subfolders for each target gene. Within each gene folder HybPiper-RBGV generates the following files:
 
-   - `<sample_name>_interleaved.fastq`. A file of interleaved paired-end reads mapped to this target sequence, in `.fastq` format. Used if the pipeline flag `--merged` is provided. 
+   - `<sample_name>_interleaved.fastq`. A file of interleaved paired-end reads mapped to this target sequence, in `.fastq` format. Used if the pipeline flag `--merged` is [provided][8]. 
 
    Finally, each gene folder contains yet another subfolder, named according to the sample name. Within this subfolder, HybPiper-RBGV generates the following files (if required for samplge/gene analysis):
 
@@ -173,3 +173,4 @@ Your top-level results folder will be called `results`, unless you provided an a
 [5]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences "Link to original HybPiper Wiki entry retrieving-sequences"
 [6]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Detecting-putative-chimeric-loci-sequences "Link to Wiki entry Detecting-putative-chimeric-loci-sequences"
 [7]: https://samtools.github.io/hts-specs/SAMv1.pdf "Link to SAM specification pdf"
+[8]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#merging-reads-prior-to-spades-assembly "Link with Wiki subheading merging-reads-prior-to-spades-assembly"
