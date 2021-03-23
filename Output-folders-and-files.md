@@ -123,7 +123,7 @@ Your top-level results folder will be called `results`, unless you provided an a
      |79678|624968|119286|0.191|351|317|316|310|269|202|0|44|169|147|136|0|26
 
      Most of the columns in the table are described in the original HybPiper tutorial [here][2]. Columns that are new to HybPiper-RBGV are:
-     - *GenesWithoutSupercontigs*. The number of genes that did **not** require a supercontig approach to generate a locus sequence, as there was a single contig longer than the length threshold (90%). Applies if the flag `--nosupercontigs` is ***not*** used. 
+     - *GenesWithoutSupercontigs*. The number of genes that did **not** require a supercontig approach to generate a locus sequence, as there was a single contig longer than the length threshold (90%). Applies if the flag `--nosupercontigs` is **not** used. 
      - *GenesWithSupercontigs*. The number of genes that **did** require a supercontig approach to generate a locus sequence.
      - *GenesWithTrimmedSupercontigs_subset*. The number of genes that **did** require a supercontig approach to generate a locus sequence, and **did** require at least one of the constituent contigs to be trimmed to remove overlapping termini between contig hits against the reference protein query. 
      - *GenesWithSupercontigSkipped*. When the `--nosupercontigs` is provided, the number of genes that would otherwise have had supercontigs created.
