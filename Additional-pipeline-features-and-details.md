@@ -61,7 +61,7 @@ The `hybpiper-rbgv-pipeline.nf` pipeline allows this percentage cut-off to be sp
 
 ## Merging reads prior to SPAdes assembly
 
-When paired-end sequencing is generated using libraries with short insert sizes, the forwards and reverse reads of a given pair can overlap. In such cases target locus recovery can be improved when SPAdes assemblies are performed with merged reads*, that is, when a single contig is produced from overlapping pairs when possible. The XX pipeline provides the flag `--merged`. If used, paired-end reads will be merged using [bbmerge.sh][10] with default settings, and SPAdes assemblies will be carried out with both merged and unmerged output. 
+When paired-end sequencing is generated using libraries with short insert sizes, the forwards and reverse reads of a given pair can overlap. In such cases, target locus recovery can be improved when SPAdes assemblies are performed with merged reads*, that is, when a single contig is produced from overlapping pairs when possible. This can be done by providing the `hybpiper-rbgv-pipeline.nf` pipeline with the flag `--merged`. If used, paired-end reads will be merged with [bbmerge.sh][10] using default settings, and SPAdes assemblies will be carried out with both merged and unmerged output. 
 
 *CJJ: benchmarking is required here; this is currently word-of-mouth although it makes intuitive sense...
 
