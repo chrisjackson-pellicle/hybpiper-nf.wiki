@@ -1,6 +1,6 @@
 **NOTE:** the following was tested with:
 
-- Nextflow version 20.04.1 build 5335
+- Nextflow version 20.04.1 build 5335 (does **NOT** work with version 19.01.0)
 - Java version openjdk 11.0.8-internal 2020-07-14
 
 To run the `hybpiper-rbgv-pipeline.nf` pipeline on a Linux system, all you need to install is [Nextflow][1] (requires Java version 8 or later) and [Singularity][2] version 3.2 or later (it might work with earlier versions on Singularity, but I haven’t tested it).
