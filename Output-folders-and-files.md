@@ -7,7 +7,6 @@ Your top-level results folder will be called `results`, unless you provided an a
   - `translation_warnings.txt`. A text file containing warnings for nucleotide target file sequences that either a) were not a multiple of three and hence did not comprise complete codons only; or b) contained stop codons in the translated protein. 
 
 
-
 - **`01_namelist`**
 
   This folder contains the text file `namelist.txt`, containing a list of sample names. These names are derived from the common prefix preceding the first underscore (`_`) in your read files. For example, if your read files are named:
@@ -51,6 +50,7 @@ Your top-level results folder will be called `results`, unless you provided an a
       Input Read Pairs: 336367 Both Surviving: 297073 (88.32%) Forward Only Surviving: 24179 (7.19%) Reverse Only Surviving: 6362 (1.89%) Dropped: 8753 (2.60%)
       TrimmomaticPE: Completed successfully
 
+
 - **`03b_trimmomatic_paired_and_single_reads`**
 
   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of paired-end read files was used a pipeline input, this folder will contain a forwards and reverse file for paired reads passing the Trimmomatic QC, and a file of orphaned reads (i.e. those reads with a mate that didn't pass QC. For example:
@@ -59,11 +59,13 @@ Your top-level results folder will be called `results`, unless you provided an a
       79678_combinedLanes_R2_reverse_paired.fq
       79678_combinedLanes_both_unpaired.fq
 
+
 - **`03c_trimmomatic_single_reads`**
 
   This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of single-end read files was used a pipeline input, this folder will contain a file of reads passing the Trimmomatic QC. For example:
 
       79678_trimmed_single.fastq
+
 
 - **`04_processed_gene_directories`**
 
@@ -109,6 +111,7 @@ Your top-level results folder will be called `results`, unless you provided an a
   - `seq_lengths.txt`. A tab-separated-values text file of sequence lengths for all target genes, output by the HybPiper script `get_seq_lengths.py`.
   - `heatmap.png`. A heatmap image in `.png` format showing gene recovery and length per sample, output by the HybPiper script `gene_recovery_heatmap_ggplot.R`. 
 
+
 - **`06_summary_stats`**
 
   This folder contains:
@@ -116,37 +119,43 @@ Your top-level results folder will be called `results`, unless you provided an a
 
      |Name|NumReads|ReadsMapped|PctOnTarget|GenesMapped|GenesWithContigs|GenesWithSeqs|GenesAt25pct|GenesAt50pct|GenesAt75pct|Genesat150pct|ParalogWarnings|GenesWithoutSupercontigs|GenesWithSupercontigs|GenesWithTrimmedSupercontigs_subset|GenesWithSupercontigSkipped|GenesWithPotentialParalogsInSupercontig
      |----|--------|-----------|-----------|-----------|----------------|-------------|------------|------------|------------|-------------|---------------|------------------------|---------------------|-----------------------------------|---------------------------|---------------------------------------|
-     |79679|NA|69914|NA|50|312|312|297|257|183|0|38|174|138|126|0|21
-     |79678|NA|85096|NA|351|317|316|310|269|202|0|44|169|147|136|0|26
+     |79679|646672|109297|0.169|50|312|312|297|257|183|0|38|174|138|126|0|21
+     |79678|624968|119286|0.191|351|317|316|310|269|202|0|44|169|147|136|0|26
 
      Most of the columns in the table are described in the original HybPiper tutorial [here][2]. Columns that are new to HybPiper-RBGV are:
-     - *GenesWithoutSupercontigs*. Describe. 
-     - *GenesWithSupercontigs*. Describe. 
-     - *GenesWithTrimmedSupercontigs_subset*. Describe. 
-     - *GenesWithSupercontigSkipped*. Describe. 
-     - *GenesWithPotentialParalogsInSupercontig*. Describe. 
+     - *GenesWithoutSupercontigs*. The number of genes that did **not** require a supercontig approach to generate a locus sequence, as there was a single contig longer than the length threshold (90%). Applies if the flag `--nosupercontigs` is ***not*** used. 
+     - *GenesWithSupercontigs*. The number of genes that **did** require a supercontig approach to generate a locus sequence.
+     - *GenesWithTrimmedSupercontigs_subset*. The number of genes that **did** require a supercontig approach to generate a locus sequence, and **did** require at least one of the constituent contigs to be trimmed to remove overlapping termini between contig hits against the reference protein query. 
+     - *GenesWithSupercontigSkipped*. When the `--nosupercontigs` is provided, the number of genes that would otherwise have had supercontigs created.
+     - *GenesWithPotentialParalogsInSupercontig*. The number of genes flagged as potentially [chimeric][1]; such genes are **not** present in the `.fasta` files in results subfolder `12_paralogs_noChimeras`.  
 
-     Note NA columns when using blastx.
+     Note: When mapping reads to targets using BLASTx instead of BWA, HybPiper currently doesn't generate values for the `NumReads` or `PctOnTarget` columns, and will display `NA` instead.
 
    - A folder for each sample e.g. `79678` containing:
       - `79678_genes_with_supercontigs.csv`. A comma-separated-values file...
       - `79678_supercontigs_with_discordant_reads.csv`. A comma-separated-values file...
 
+
 - **`07_sequences_dna`**
 
    This folder contains a nucleotide `.fasta` file for each gene in your target file, here with the suffix `*.FNA`. Each file contains the 'main' nucleotide sequence selected by HybPiper for this gene for all samples (where available). These sequences are not aligned. 
+
 
 - **`08_sequences_aa`**
 
    This folder contains an amino-acid `.fasta` file for each gene in your target file, here with the suffix `*.FAA`. Each file contains a protein translation of the 'main' nucleotide sequence selected by HybPiper for this gene for all samples (where available). These sequences are not aligned. 
 
+
 - **`09_sequences_intron`**
 
    If the pipeline was run with the `--run_intronerate` flag, this folder contains `*.intron.fasta` files for each gene in your target file. Each file contains putative introns from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `intron`. Manually review and use with caution.
 
+
 - **`10_sequences_supercontig`**
 
    If the pipeline was run with the `--run_intronerate` flag, this folder contains `*.supercontig.fasta` files for each gene in your target file. Each file contains a 'supercontig' from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `supercontig`. Manually review and use with caution.
+
+
 - **`11_paralogs`**
 
    This folder contains a nucleotide `*.paralogs.fasta` file for each gene in your target file. Each file contains the same sequences found in folder `07_sequences_dna`, along with any additional sequences that HybPiper has flagged as putative paralogs. If such putative paralogs are present for a given sample, the `.fasta` header of the 'main' sequence selected by HybPiper will contain the suffix `.main`, whereas paralog sequence header will have the suffix `.0`, `.1` etc. For example:
@@ -162,9 +171,11 @@ Your top-level results folder will be called `results`, unless you provided an a
   
    Note that the text following the space in the fasta headers (e.g. `NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471`) corresponds to the sequence description, and is not part of the sequence name. It includes the SPAdes contig name, and details from Exonerate searches conducted as part of the HybPiper pipeline. You can ignore this information in this case. 
 
+
 - **`12_paralogs_noChimeras`**
 
   As described [here][1], this folder contains the same files/sequences as found in folder `11_paralogs`, but with putative chimeric sequences removed.
+
 
 [1]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#detection-of-putative-chimeric-contigs "Link to Additional-pipeline-features-and-detail Wiki sub-heading"
 [2]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics "Link to original HybPiper tutorial"
