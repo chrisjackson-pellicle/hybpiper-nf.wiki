@@ -61,9 +61,9 @@ The `hybpiper-rbgv-pipeline.nf` pipeline allows this percentage cut-off to be sp
 
 ## Merging reads prior to SPAdes assembly
 
-Describe use case with short library insert size.
+When paired-end sequencing is generated using libraries with short insert sizes, the forwards and reverse reads of a given pair can overlap. In such cases target locus recovery can be improved when SPAdes assemblies are performed with merged reads*, that is, when a single contig is produced from overlapping pairs when possible. The XX pipeline provides the flag `--merged`. If used, paired-end reads will be merged using [bbmerge.sh][10] with default settings, and SPAdes assemblies will be carried out with both merged and unmerged output. 
 
-Describe `--merged` flag.
+*CJJ: benchmarking is required here; this is currently word-of-mouth although it makes intuitive sense...
 
 ## Managing computing resources
 
@@ -119,3 +119,4 @@ By [default][7], Nextflow will try to run as many processes in parallel as possi
 [7]:https://www.nextflow.io/docs/latest/process.html?highlight=maxforks#maxforks "Link to Nextflow maxforks documentation"
 [8]:https://github.com/mossmatters/HybPiper/wiki/Paralogs "Link top original HybPiper Wiki entry Paralogs"
 [9]:https://github.com/mossmatters/HybPiper/blob/2118bb27756e345f1d829deb4ebdb4498ae5ae8d/exonerate_hits.py#L459 "Link to original HybPiper exonerate_hits.py code"
+[10}:https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbmerge-guide/ "Link to bbmerge.sh website"
