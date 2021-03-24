@@ -1,3 +1,39 @@
+## Combining read files for samples run across multiple lanes
+
+If your samples have been run across multiple Illumina lanes, you'll likely want to combine the read files for each sample before processing. To do this, use the pipeline flag `--combine_read_files`. Your read files will be grouped and concatenated via a common prefix; the default is all text preceding the first underscore (`_`) in read filenames. For example, the read files:
+
+      79678_LibID81729_HF7CKAFX2_TGAATGCC-TGTCTAGT_L001_R1.fastq
+      79678_LibID81729_HF7CKAFX2_TGAATGCC-TGTCTAGT_L001_R2.fastq
+      79678_LibID81729_HF7CKAFX2_TGAATGCC-TGTCTAGT_L002_R1.fastq
+      79678_LibID81729_HF7CKAFX2_TGAATGCC-TGTCTAGT_L002_R2.fastq
+      79679_LibID81730_HF7CKAFX2_GCAACTAT-TCGTTGAA_L001_R1.fastq
+      79679_LibID81730_HF7CKAFX2_GCAACTAT-TCGTTGAA_L001_R2.fastq
+      79679_LibID81730_HF7CKAFX2_GCAACTAT-TCGTTGAA_L002_R1.fastq
+      79679_LibID81730_HF7CKAFX2_GCAACTAT-TCGTTGAA_L002_R2.fastq
+
+...will be grouped and combined by the prefixes `79678` and `79679`, producing the files:
+
+      79678_combinedLanes_R1.fastq
+      79678_combinedLanes_R2.fastq
+      79679_combinedLanes_R1.fastq
+      79679_combinedLanes_R2.fastq
+      
+These combined read files will be used as input to Trimmomatic (optional) and HybPiper-RBGV.
+
+You can also specify the number of common prefix fields (as delimited by underscores) to use for read file grouping/concatenation using the parameter `--combine_read_files_num_fields <int>`. This is useful if your read files otherwise begin with a non-unique prefix, such as a genus name. For example, if providing the read files:
+
+      genus_species1_L001_R1.fastq
+      genus_species1_L001_R2.fastq
+      genus_species1_L002_R1.fastq
+      genus_species1_L002_R2.fastq
+      genus_species2_L001_R1.fastq
+      genus_species2_L001_R2.fastq
+      genus_species2_L002_R1.fastq
+      genus_species2_L002_R2.fastq
+
+...you should use the options `--combine_read_files` and `--combine_read_files_num_fields 2`. This will result in read files grouped and combined by the prefixes `genus_species1` and `genus_species2`, rather than both species being lumped together via the default prefix `genus`.
+
+
 ## Trimming input reads using Trimmomatic
 
 If supplying a folder of either paired-end OR single-end reads, users can optionally choose to trim their reads using the software [Trimmomatic][1], by using the flag `--use_trimmomatic`. 
