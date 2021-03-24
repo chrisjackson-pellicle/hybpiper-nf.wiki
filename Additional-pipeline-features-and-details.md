@@ -91,7 +91,7 @@ The results subfolder `12_paralogs_noChimeras` contains the same data as folder 
 
 ## Adjusting paralog detection settings
 
-HybPiper performs a rough test for the presence of paralogs in a SPAdes assembly for a given sample and gene. It does this by searching for more than one contig matching a given target file reference, as long as the contig is greater than 75% of the reference length, as described [here][8] (note that the Wiki states 85%, but this value is hard-coded as 75% in the default HybPiper code (see exonerate_hits.py [here][9]). 
+HybPiper performs a rough test for the presence of paralogs in a SPAdes assembly for a given sample and gene. It does this by searching for more than one contig matching a given target file reference, where each contig is greater than 75% of the reference length, as described [here][8] (note that the Wiki states 85%, but this value is hard-coded as 75% in the default HybPiper code (see exonerate_hits.py [here][9]). 
 
 The `hybpiper-rbgv-pipeline.nf` pipeline allows this percentage cut-off to be specified using the `--paralog_warning_min_len_percent <decimal>` parameter. The default value is 0.75.    
 
