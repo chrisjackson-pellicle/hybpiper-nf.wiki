@@ -28,14 +28,14 @@ Your top-level results folder will be called `results`, unless you provided an a
 
 - **`02_reads_combined_lanes`**
 
-  This folder contains your read files, with samples run across multiple lanes concatenated into a single file. For example, given the reads set above, this folder will contain the files:
+  This folder will only be present if you've run the pipeline with the `--combine_read_files` flag. It contains read files that have been grouped and concatenated via a common file name prefix, defaulting to the text preceding the first underscore (`_`) in file names. This is useful if your samples have been run across multiple lanes, and you need to combine all forward and reverse files (separately, of course) for each sample prior to analysis. For example, given the reads set above, this folder will contain the files:
 
       79678_combinedLanes_R1.fastq
       79678_combinedLanes_R2.fastq
       79679_combinedLanes_R1.fastq
       79679_combinedLanes_R2.fastq
 
-  **NOTE:** even if your input read directory does *not* contain samples that have been run across multiple lanes, this folder will contain read files labeled `*_combinedLanes_*.fastq`. In these cases, these will simply be a re-labeling of your original files. 
+See [here][9] for more details. 
 
 - **`03a_trimmomatic_logs`**
 
@@ -185,3 +185,4 @@ Your top-level results folder will be called `results`, unless you provided an a
 [6]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Detecting-putative-chimeric-loci-sequences "Link to Wiki entry Detecting-putative-chimeric-loci-sequences"
 [7]: https://samtools.github.io/hts-specs/SAMv1.pdf "Link to SAM specification pdf"
 [8]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#merging-reads-prior-to-spades-assembly "Link with Wiki subheading merging-reads-prior-to-spades-assembly"
+[9]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#combining-read-files-for-samples-run-across-multiple-lanes "Link to Wiki section combining-read-files-for-samples-run-across-multiple-lane"
