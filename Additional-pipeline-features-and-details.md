@@ -155,4 +155,4 @@ By [default][7], Nextflow will try to run as many processes in parallel as possi
 [7]:https://www.nextflow.io/docs/latest/process.html?highlight=maxforks#maxforks "Link to Nextflow maxforks documentation"
 [8]:https://github.com/mossmatters/HybPiper/wiki/Paralogs "Link top original HybPiper Wiki entry Paralogs"
 [9]:https://github.com/mossmatters/HybPiper/blob/2118bb27756e345f1d829deb4ebdb4498ae5ae8d/exonerate_hits.py#L459 "Link to original HybPiper exonerate_hits.py code"
-[10}:https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbmerge-guide/ "Link to bbmerge.sh website"
+[10]:https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbmerge-guide/ "Link to bbmerge.sh website"
