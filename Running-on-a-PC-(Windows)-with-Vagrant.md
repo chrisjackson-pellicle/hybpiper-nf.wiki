@@ -26,7 +26,7 @@ To run the pipeline on a PC (Windows), you can use a virtual machine running Lin
 
 **NOTES:**
 
-- The same details regarding download of the Singularity container in Linux apply here i.e. if you don’t change the Nextflow config file, Nextflow will do it for you automatically the first time you run the script. Or, you could download it manually and change the config file to point towards the full path of the image.
+- The same [details][6] regarding download of the Singularity container in Linux apply here i.e. if you don’t change the Nextflow config file, Nextflow will do it for you automatically the first time you run the script. Or, you could download it manually and change the config file to point towards the full path of the image.
 
 - You’re free to install any other programs you want in the Vagrant machine as well. By default (i.e. specified in the `Vagrantfile`) I’ve installed `curl`, the text editor `vim`, as well as the terminal manager `screen`.
 
@@ -43,3 +43,4 @@ Let me know if you run into any problems - I’m happy to help troubleshoot them
 [1]: https://www.virtualbox.org/wiki/Downloads "Link to VirtualBox download website"
 [2]: https://www.vagrantup.com/downloads "Link to Vagrant download website"
 [3]: https://www.vagrantmanager.com/downloads/ "Link to Vagrant Manager for Windows documentation and download website"
+[6]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Running-on-Linux "Link to Running on Linux Wiki"
