@@ -62,6 +62,13 @@ If supplying a folder of either paired-end OR single-end reads, users can option
 
 ## Using BLASTx `[RECOMMENDED]` to map reads rather than BWA
 
+By default, the `hybpiper-rbgv-pipeline.nf` pipeline expects a target `.fasta` file containing nucleotide sequences, and maps sample reads to the target sequences with BWA using default settings. However, our testing has found that using a target file with protein sequences and mapping reads to target sequences using BLASTx (translated nucleotide query and protein database) results in a) more reads being mapped to each gene, and hence more reads provided as input to each SPAdes assembly, and b) longer contigs for many genes, and the generation of contigs for some samples/genes that had none when using BWA mapping. Consequently, we recommend using **a target file containing protein sequences and BLASTx mapping**. To facilitate this, the `hybpiper-rbgv-pipeline.nf` pipeline provides the following options:
+
+- `--use_blastx`. If this flag is provided, the pipeline expects a protein target file and map reads to targets with BLASTx.
+- `--blastx_evalue <value>`. Sets the eValue using during BLASTx searches of sample reads again the protein target file. We have found that an eValue of `1e-4` works well, and this is the default. 
+- `--translate_target_file_for_blastx`. If thisflag is provided, the pipeline expects a nucleotide target file, which will be translated to produce a protein target file. This protein target file will then be used in BLASTx read mapping. There is no need to also provide the `--use_blastx` flag.  
+                                          by default. Default is off
+
 Describe increased sensitivity, increased contig recovery (presence and/or length).
 
 Describe flags `--use_blastx`, `--translate_target_file_for_blastx` and `--blastx_evalue <value>`.
