@@ -68,7 +68,7 @@ Describe flags `--use_blastx`, `--translate_target_file_for_blastx` and `--blast
 
 ## Reducing the coverage cut-off for SPAdes assembly
 
-Describe `--cov_cutoff <int>` flag, and pros and cons of altering the default of 8. 
+By default, HybPiper performs per-sample/gene assemblies using SPAdes with the parameter `--cov-cutoff 8`. This value can be changed using the `hybpiper-rbgv-pipeline.nf` pipeline parameter `--cov_cutoff <int>`. Reducing this value to 1, for example, results in a) longer contigs for many samples/genes, and/or b) contigs being generated for some samples/genes that previously had none. However, there is an obvious tradeoff between more/increased length contigs, and confidence in base-level accuracy of contigs - you might want to lower this value to only 4 or 5 and accept some reduced contig lengths/presences for some genes.
 
 
 ## Running the pipeline with the `--nosupercontigs` flag
