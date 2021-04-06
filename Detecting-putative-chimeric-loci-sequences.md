@@ -1,6 +1,5 @@
-Placeholder.
+[[https://github.com/chrisjackson-pellicle/HybPiper-RBGV/blob/98235c967b24668a963c1ebf7d6809d23222f2fe/hybpiper-rbgv-read-mapping.jpg|HybPiper-RBGV chimera detection]]
 
-Read-mapping method and Figure. 
 
 
 `--bbmap_subfilter <int>`
