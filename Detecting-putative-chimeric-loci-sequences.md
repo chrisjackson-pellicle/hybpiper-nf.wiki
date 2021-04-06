@@ -10,7 +10,7 @@ Read-mapping method and Figure.
 `--discordant_reads_cutoff <int>`
 
 
-## Caveats, limitations and assumption
+## Caveats, limitations and assumptions
 
 - Read mapping can only detect putative chimeric sequences when contigs contributing to the gene supercontig are equal to or longer than the read length. Even if a contig is above this threshold, the shorter the contig the less likely it is to have sufficient numbers of reads mapped to it to flag the sequence and a putative chimera. 
 
