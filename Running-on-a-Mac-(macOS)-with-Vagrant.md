@@ -49,4 +49,4 @@ For those interested, Nextflow generates compound bash commands with individual 
 [4]:https://www.vagrantup.com/downloads "Link to Vagrant for Mac"
 [5]:https://github.com/lanayotech/vagrant-manager/releases "Link to Vagrant Manager for Mac"
 [6]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Running-on-Linux "Link to Running on Linux Wiki"
-[7]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV/blob/6c4a782ec3c30dcaf14d58801e76ab499d6a247f/Vagrantfile "Link to Vagrantfile"
+[7]:https://raw.githubusercontent.com/chrisjackson-pellicle/HybPiper-RBGV/master/Vagrantfile "Link to Vagrantfile"
