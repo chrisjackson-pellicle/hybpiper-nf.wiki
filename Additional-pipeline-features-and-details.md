@@ -52,7 +52,7 @@ If supplying a folder of either paired-end OR single-end reads, users can option
 
    ---for single-end reads.
 
-- These parameters can be changed using the `hybpiper_pipeline_v1_7.nf` pipeline options:
+- These parameters can be changed using the `hybpiper-rbgv-pipeline.nf` pipeline options:
 
       --trimmomatic_leading_quality <int>
       --trimmomatic_trailing_quality <int>
