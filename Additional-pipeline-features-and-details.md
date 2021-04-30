@@ -71,7 +71,7 @@ By default, the `hybpiper-rbgv-pipeline.nf` pipeline expects a target `.fasta` f
 
 ## Reducing the coverage cut-off for SPAdes assembly
 
-By default, HybPiper performs per-sample/gene assemblies using SPAdes with the parameter `--cov-cutoff 8`. This value can be changed using the `hybpiper-rbgv-pipeline.nf` pipeline parameter `--cov_cutoff <int>`. Reducing this value to 1, for example, results in a) longer contigs for many samples/genes, and/or b) contigs being generated for some samples/genes that previously had none. However, there is an obvious tradeoff between more/increased length contigs, and confidence in base-level accuracy of contigs - you might want to lower this value to only 4 or 5 and accept some reduced contig lengths/presences for some genes.
+By default, HybPiper performs per-sample/gene assemblies using SPAdes with the parameter `--cov-cutoff 8`. As noted [here][11], if the `--cov-cutoff` option is manually provided to SPAdes, it is interpreted as an "average nucleotide coverage". This value can be changed using the `hybpiper-rbgv-pipeline.nf` pipeline parameter `--cov_cutoff <int>`. Reducing this value to 1, for example, results in a) longer contigs for many samples/genes, and/or b) contigs being generated for some samples/genes that previously had none. However, there is an obvious tradeoff between more/increased length contigs, and confidence in base-level accuracy of contigs - you might want to lower this value to only 4 or 5 and accept some reduced contig lengths/presences for some genes.
 
 
 ## Running the pipeline with the `--nosupercontigs` flag
@@ -159,3 +159,4 @@ By [default][7], Nextflow will try to run as many processes in parallel as possi
 [8]:https://github.com/mossmatters/HybPiper/wiki/Paralogs "Link top original HybPiper Wiki entry Paralogs"
 [9]:https://github.com/mossmatters/HybPiper/blob/2118bb27756e345f1d829deb4ebdb4498ae5ae8d/exonerate_hits.py#L459 "Link to original HybPiper exonerate_hits.py code"
 [10]:https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbmerge-guide/ "Link to bbmerge.sh website"
+[11]:https://github.com/ablab/spades/issues/18#issuecomment-305639398 "Link to description of cov-cutoff"
