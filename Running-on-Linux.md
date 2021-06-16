@@ -7,9 +7,9 @@ To run the `hybpiper-rbgv-pipeline.nf` pipeline on a Linux system, all you need 
 
 
 1.  I’d recommend installing Singularity via the package manager [conda][3]. 
-2.  Once Singularity is installed, you can download the HybPiper Singularity container (file size 1.89 GB) using the command:
+2.  Once Singularity is installed, you can download the HybPiper-Yang-and-Smith Singularity container (file size 2.5 GB) using the command:
 
-    `singularity pull library://chrisjackson-pellicle/collection/hybpiper-rbgv:latest` 
+    `singularity pull library://chrisjackson-pellicle/collection/hybpiper-yang-and-smith-rbgv:latest` 
 
 3.  Download the HybPiper Nextflow pipeline and its associated config file by cloning this gitgub repo using the command:
 
@@ -17,11 +17,11 @@ To run the `hybpiper-rbgv-pipeline.nf` pipeline on a Linux system, all you need 
 
 4.  Open the Nextflow config file `hybpiper-rbgv.config` and change the lines:
 
-    `container = 'library://chrisjackson-pellicle/collection/hybpiper-rbgv:latest'` 
+    `container = 'library://chrisjackson-pellicle/collection/hybpiper-yang-and-smith-rbgv:latest'` 
 
-    ...to point towards the full path of the `hybpiper-rbgv.sif` container file you’ve just downloaded to your system e.g.
+    ...to point towards the full path of the `hybpiper-yang-and-smith-rbgv_latest.sif` container file you’ve just downloaded to your system e.g.
 
-    `container = 'file:///home/cjackson/hybpiper-rbgv.sif'`
+    `container = 'file:///home/cjackson/hybpiper-yang-and-smith-rbgv_latest.sif'`
 
     NOTE the `file://` prefix before the full path name. 
 
@@ -29,7 +29,7 @@ To run the `hybpiper-rbgv-pipeline.nf` pipeline on a Linux system, all you need 
 
     Just run the Nextflow pipeline with the config file as provided i.e. with the line 
 
-    `container = 'library://chrisjackson-pellicle/collection/hybpiper-rbgv:latest'` 
+    `container = 'library://chrisjackson-pellicle/collection/hybpiper-yang-and-smith-rbgv:latest'` 
 
 
 
