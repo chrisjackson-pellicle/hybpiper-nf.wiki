@@ -11,7 +11,7 @@ To run the pipeline on a PC (Windows), you can use a virtual machine running Lin
 
 1. Install [VirtualBox for Windows][1]. This is just a standard Windows click-through install.
 2. Install [Vagrant for Windows][2]. This is just a standard Windows click-through install.
-3. Install a plugin for resizing the hard disk size of Vagrant machines using the command `vagrant plugin install vagrant-disksize`.
+3. Install a plugin for resizing the hard disk size of Vagrant machines. At a Windows command prompt, type command `vagrant plugin install vagrant-disksize`, followed by `enter`
 4. OPTIONAL: install [Vagrant Manager for Windows][3]. This program provides a handy GUI for managing Vagrant machines e.g. viewing those currently running, starting and stopping them, etc. This is just a standard Windows click-through install.
 5. Create a directory to be used for your Vagrant virtual machine e.g. open a Windows Command Prompt, change to the `Desktop` directory (or wherever you'd like to create a new directory) and type `mkdir hybpiper-vagrant-vm & cd hybpiper-vagrant-vm`.
 6. Copy the provided Vagrant file into the directory you’ve created. The Vagrant file can be obtained by downloading this repo from the main page; the required file is simply called Vagrantfile. Alternatively, you can copy the content here to a text file, and save it as Vagrantfile (note the lack of file extension).
