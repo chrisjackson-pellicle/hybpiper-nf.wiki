@@ -13,3 +13,4 @@
 - Merged option - optionally merge paired end reads and run SPAdes assembly with merged and unmerged - gives better results when your Illumina library fragment size is small enough for R1 and R2 reads to overlap
 - .gz file input option - allows input read files to be compressed in .gz format
 - Additional stats reporting
+- In some cases, Exonerate searches of a contig can produce multiple long hits (one real, the rest spurious), resulting in multiple paralogs being reported from a single contig. The paralog test is now performed after filtering Exonerate hits based on percent ID, which should fix this problem. 
