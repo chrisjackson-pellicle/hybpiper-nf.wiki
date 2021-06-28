@@ -7,9 +7,11 @@ To run the `hybpiper-rbgv-pipeline.nf` pipeline on a Linux system, all you need 
 
 
 1.  I’d recommend installing Singularity via the package manager [conda][3]. 
-2.  Once Singularity is installed, you can download the HybPiper-Yang-and-Smith Singularity container (file size 2.5 GB) using the command:
+2.  Once Singularity is installed, you can download the HybPiper-Yang-and-Smith Singularity container (file size 2.7 GB) using the command:
 
-    `singularity pull library://chrisjackson-pellicle/collection/hybpiper-yang-and-smith-rbgv:latest` 
+    `singularity pull library://chrisjackson-pellicle/collection/hybpiper-yang-and-smith-rbgv:latest`
+
+    NOTE that the snippet `:latest` in the download command refers to the `tag` of the most up-to-date version of this container. When downloaded in this way, Singularity will automatically change the name of the container to `hybpiper-yang-and-smith-rbgv_latest.sif`.
 
 3.  Download the HybPiper Nextflow pipeline and its associated config file by cloning this gitgub repo using the command:
 
