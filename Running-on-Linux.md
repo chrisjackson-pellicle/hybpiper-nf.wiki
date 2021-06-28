@@ -25,7 +25,7 @@ To run the `hybpiper-rbgv-pipeline.nf` pipeline on a Linux system, all you need 
 
     `container = 'file:///home/cjackson/hybpiper-yang-and-smith-rbgv_latest.sif'`
 
-    NOTE the `file://` prefix before the full path name. 
+    NOTE the prefix `file://` before the full path name. 
 
     **ALTERNATIVELY**: 
 
