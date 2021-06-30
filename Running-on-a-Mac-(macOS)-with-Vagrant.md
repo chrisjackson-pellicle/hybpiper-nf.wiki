@@ -17,9 +17,9 @@ Unfortunately, the [Singularity port][1] for macOS has a [bug](#singularity-for-
 9.  In the directory containing `Vagrantfile`, type the command `vagrant up` and press enter. The first time you run this command it’ll download the appropriate Vagrant “box” containing Ubuntu 18.04 with Singularity installed. It’ll then install Nextflow, and launch the virtual machine. 
 10.  Connect to the virtual machine using the command `vagrant ssh`.
 11.  By default, the directory (eg. `hybpiper-vagrant-vm`) containing the `Vagrantfile` in your host OS (macOS) will be mounted inside the Vagrant machine at the path `/vagrant/`. So, you can create a subfolder within the directory `hybpiper-vagrant-vm` called `data` via Finder, and just drag-and-drop data (e.g. read-file folders and target files) into `hybpiper-vagrant-vm/data`. These will then be available in the Vagrant machine at `/vagrant/data/`.
-12.  The pipeline script `hybpiper-rbgv-pipeline.nf` and its config file `hybpiper-rbgv.config` will already be in the `/home/vagrant/01_hybpiper-rbgv` directory within the Vagrant machine. So you can now **run the HybPiper pipeline**! For example (depending on which folders you’ve copied your data to), you might use a command like: 
+12.  The pipeline script `hybpiper-rbgv-pipeline.nf` and its config file `hybpiper-rbgv.config` will already be in the `/home/vagrant/bin/HybPiper-RBGV/` directory within the Vagrant machine. So you can now **run the HybPiper pipeline**! For example (depending on which folders you’ve copied your data to), you might use a command like: 
 
-     `nextflow run /home/vagrant/01_hybpiper-rbgv/hybpiper-rbgv-pipeline.nf -c /home/vagrant/01_hybpiper-rbgv/hybpiper-rbgv.config --illumina_reads_directory /vagrant/data/reads_for_hybpiper/ --target_file /vagrant/data/Angiosperms353_targetSequences.fasta`
+     `nextflow run ~/bin/HybPiper-RBGV/hybpiper-rbgv-pipeline.nf -c ~/bin/HybPiper-RBGV/hybpiper-rbgv.config --illumina_reads_directory /vagrant/data/reads_for_hybpiper/ --target_file /vagrant/data/Angiosperms353_targetSequences.fasta`
 
 
 **NOTES**: 
