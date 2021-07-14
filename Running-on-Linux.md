@@ -50,7 +50,6 @@ You could then run the pipeline using the command e.g.:
 
 
 
-*
 
 
 [1]:https://www.nextflow.io/ "Link to Nextflow website"
