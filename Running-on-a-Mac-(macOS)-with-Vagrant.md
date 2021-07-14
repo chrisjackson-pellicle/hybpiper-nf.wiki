@@ -6,6 +6,9 @@ Unfortunately, the [Singularity port][1] for macOS has a [bug](#singularity-for-
 - VirtualBox version 6.1.18 
 - Vagrant version 2.2.14
 
+**NOTE:** Macs using the new Apple M1 chip are not yet supported.
+
+
 1.  Install [VirtualBox for Mac][3]. This is just a standard Mac click-through install.
 2.  Install [Vagrant for Mac][4]. This is just a standard Mac click-through install.
 3.  Install a plugin for resizing the hard disk size of Vagrant machines using the command `vagrant plugin install vagrant-disksize`.
