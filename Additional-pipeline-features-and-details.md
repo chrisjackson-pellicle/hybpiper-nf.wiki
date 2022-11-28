@@ -1,3 +1,5 @@
+**Documentation update in progress 28 November 2022**
+
 ## Combining read files for samples run across multiple lanes
 
 If your samples have been run across multiple Illumina lanes, you'll likely want to combine the read files for each sample before processing. To do this, use the pipeline flag `--combine_read_files`. Your read files will be grouped and concatenated via a common prefix; the default is all text preceding the first underscore (`_`) in read filenames. For example, the read files:
