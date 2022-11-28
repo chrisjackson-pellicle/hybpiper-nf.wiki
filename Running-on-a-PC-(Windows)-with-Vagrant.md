@@ -20,9 +20,9 @@ To run the pipeline on a PC (Windows), you can use a virtual machine running Lin
 9. In the directory containing `Vagrantfile`, type the command `vagrant up` and press enter. The first time you run this command it’ll download the appropriate Vagrant “box” containing Ubuntu 18.04 with Singularity installed. It’ll then install Nextflow, and launch the virtual machine.
 10. Connect to the virtual machine using the command `vagrant ssh`.
 11. By default, the directory (eg. `hybpiper-vagrant-vm`) containing the `Vagrantfile` in your host OS (Windows) will be mounted inside the Vagrant machine at the path `/vagrant/`. So, you can create a subfolder within the directory `hybpiper-vagrant-vm` called `data` via Windows Explorer, and just drag-and-drop data (e.g. read-file folders and target files) into `hybpiper-vagrant-vm/data`. These will then be available in the Vagrant machine at `/vagrant/data/`.
-12. The pipeline script `hybpiper-rbgv-pipeline.nf` and its config file `hybpiper-rbgv.config` will already be in the `/home/vagrant/bin/HybPiper-RBGV/` directory within the Vagrant machine. So you can now **run the HybPiper pipeline**! For example (depending on which folders you’ve copied your data to), you might use a command like: 
+12. The pipeline script `hybpiper.nf` and its config file `hybpiper.config` will already be in the `/home/vagrant/bin/hybpiper-nf/` directory within the Vagrant machine. So you can now **run the HybPiper pipeline**! For example (depending on which folders you’ve copied your data to), you might use a command like: 
 
-     `nextflow run ~/bin/HybPiper-RBGV/hybpiper-rbgv-pipeline.nf -c ~/bin/HybPiper-RBGV/hybpiper-rbgv.config --illumina_reads_directory /vagrant/data/reads_for_hybpiper/ --target_file /vagrant/data/Angiosperms353_targetSequences.fasta`
+     `nextflow run ~/bin/hybpiper-nf/hybpiper.nf -c ~/bin/hybpiper-nf/hybpiper.config --illumina_reads_directory /vagrant/data/reads_for_hybpiper/ --target_file /vagrant/data/Angiosperms353_targetSequences.fasta`
 
 **NOTES:**
 
@@ -43,5 +43,5 @@ Let me know if you run into any problems - I’m happy to help troubleshoot them
 [1]: https://www.virtualbox.org/wiki/Downloads "Link to VirtualBox download website"
 [2]: https://www.vagrantup.com/downloads "Link to Vagrant download website"
 [3]: https://www.vagrantmanager.com/downloads/ "Link to Vagrant Manager for Windows documentation and download website"
-[6]:https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Running-on-Linux "Link to Running on Linux Wiki"
-[7]:https://raw.githubusercontent.com/chrisjackson-pellicle/HybPiper-RBGV/master/Vagrantfile "Link to Vagrantfile"
+[6]:https://github.com/chrisjackson-pellicle/hybpiper-nf/wiki/Running-on-Linux "Link to Running on Linux Wiki"
+[7]:https://raw.githubusercontent.com/chrisjackson-pellicle/hybpiper-nf/master/Vagrantfile "Link to Vagrantfile"
