@@ -1,3 +1,5 @@
+**Documentation update in progress 28 November 2022**
+
 Your top-level results folder will be called `results`, unless you provided an alternative name via the `--outdir <directory_name>` option. It will contain a number of subfolders, which are described below.
 
 - **`00_translated_target_file`**
