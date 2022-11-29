@@ -27,7 +27,7 @@ If your samples have been run across multiple Illumina lanes, you'll likely want
       79679_combinedLanes_R1.fastq
       79679_combinedLanes_R2.fastq
       
-These combined read files will be used as input to Trimmomatic (optional) and HybPiper-RBGV.
+These combined read files will be used as input to Trimmomatic (optional) and `hybpiper-nf`.
 
 You can also specify the number of common prefix fields (as delimited by underscores) to use for read file grouping/concatenation using the parameter `--combine_read_files_num_fields <int>`. This is useful if your read files otherwise begin with a non-unique prefix, such as a genus name. For example, if providing the read files:
 
