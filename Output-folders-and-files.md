@@ -125,8 +125,9 @@ See [here][9] for more details.
    Note that the text following the space in the fasta headers (e.g. `NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471`) corresponds to the sequence description, and is not part of the sequence name. It includes the SPAdes contig name, and details from Exonerate searches conducted as part of the HybPiper pipeline. You can ignore this information in this case. 
 
    - `logs`. A directory containing the files:
-      - `paralog_report.tsv`. A table in tab-separated-values format, containing the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample (i.e. potential paralogs if > 1)
-      - `paralogs_above_threshold_report.txt`. A text file that lists 1) The number and names of genes with paralogs in a minimum percentage of samples; 2) The number and names of samples that have paralogs in a minimum percentage of genes. By default, this percentage is set to zero, so all genes and samples with paralogs will be reported.
+
+       - `paralog_report.tsv`. A table in tab-separated-values format, containing the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample (i.e. potential paralogs if > 1)
+       - `paralogs_above_threshold_report.txt`. A text file that lists 1) The number and names of genes with paralogs in a minimum percentage of samples; 2) The number and names of samples that have paralogs in a minimum percentage of genes. By default, this percentage is set to zero, so all genes and samples with paralogs (i.e. > 1 sequence) will be reported.
 
    ** NOTE: if paralogs are detected for a given gene/sample, the sequence in the paralog file with the suffix *.main will not necessarily be identical to the corresponding *.FNA sequence. This is because each paralog sequence is recovered from a single SPAdes contig only, whereas the *.FNA sequence could be derived from a stitched contig (comprising sequence from more than one SPAdes contig).
 
