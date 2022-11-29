@@ -1,5 +1,14 @@
 **Documentation update in progress 28 November 2022**
 
+## General assembly commands
+
+The `hybpiper.nf` Nextflow script supports all command line parameters available for the native HybPiper command `hybpiper assemble`. To view these command line parameters, please see the HybPiper wiki [here][12].
+
+
+## Troubleshooting, common issues, and recommendations
+
+When using HybPiper (and hence the `hybpiper-nf` pipeline) there are several important issues to consider when trying to maximise both computing efficiency and locus recovery. Please see the relevant HybPiper wiki [here][13].
+
 ## Combining read files for samples run across multiple lanes
 
 If your samples have been run across multiple Illumina lanes, you'll likely want to combine the read files for each sample before processing. To do this, use the pipeline flag `--combine_read_files`. Your read files will be grouped and concatenated via a common prefix; the default is all text preceding the first underscore (`_`) in read filenames. For example, the read files:
@@ -62,55 +71,12 @@ If supplying a folder of either paired-end OR single-end reads, users can option
       --trimmomatic_sliding_window_size <int>
       --trimmomatic_sliding_window_quality <int>
 
-## Using BLASTx `[RECOMMENDED]` to map reads rather than BWA
-
-By default, the `hybpiper-rbgv-pipeline.nf` pipeline expects a target `.fasta` file containing nucleotide sequences, and maps sample reads to the target sequences with BWA using default settings. However, our testing has found that using a target file with protein sequences and mapping reads to target sequences using BLASTx (translated nucleotide query and protein database) results in a) more reads being mapped to each gene, and hence more reads provided as input to each SPAdes assembly, and b) longer contigs for many genes, and the generation of contigs for some samples/genes that had none when using BWA mapping. Consequently, we recommend using **a target file containing protein sequences and BLASTx mapping**. To facilitate this, the `hybpiper-rbgv-pipeline.nf` pipeline provides the following options:
-
-- `--use_blastx`. If this flag is provided, the pipeline expects a protein target file and map reads to targets with BLASTx.
-- `--blastx_evalue <value>`. Sets the eValue using during BLASTx searches of sample reads again the protein target file. We have found that an eValue of `1e-4` works well, and this is the default. 
-- `--translate_target_file_for_blastx`. If this flag is provided, the pipeline expects a nucleotide target file, which will be translated to produce a protein target file. This protein target file will then be used in BLASTx read mapping. There is no need to also provide the `--use_blastx` flag. **NOTE:** it is expected that your nucleotide target file can be translated correctly (i.e. in-frame with no stop codons) from the first codon position in the forwards frame. If the `--translate_target_file_for_blastx` flag is used, the file `translation_warnings.txt` will also be produced. This text file will contain warnings for nucleotide target file sequences that either a) were not a multiple of three and hence did not comprise complete codons only; or b) contained stop codons in the translated protein. 
-
-
-## Reducing the coverage cut-off for SPAdes assembly
-
-By default, HybPiper performs per-sample/gene assemblies using SPAdes with the parameter `--cov-cutoff 8`. As noted [here][11], if the `--cov-cutoff` option is manually provided to SPAdes, it is interpreted as an "average nucleotide coverage". This value can be changed using the `hybpiper-rbgv-pipeline.nf` pipeline parameter `--cov_cutoff <int>`. Reducing this value to 1, for example, results in a) longer contigs for many samples/genes, and/or b) contigs being generated for some samples/genes that previously had none. However, there is an obvious tradeoff between more/increased length contigs, and confidence in base-level accuracy of contigs - you might want to lower this value to only 4 or 5 and accept some reduced contig lengths/presences for some genes.
-
-
-## Running the pipeline with the `--nosupercontigs` flag
-
-By default, in cases where a single SPAdes contig covering most of a target locus ***isn't*** recovered for a given sample/gene, HybPiper will attempt to reconstruct as much sequence as possible by stitching together multiple contigs corresponding to different regions of the locus. During this process it creates 'supercontigs'; see the [figure][2] at the `mossmatters` Wiki for a general overview.
-
-This approach is not without its downsides, particularly for samples that have high levels of paralogy. In such cases, creating 'supercontigs' can result in contigs from different paralogs being stitched together, resulting in 'chimeric' locus sequences. This potentially results in reduced phylogenetic resolution or misleading results. The `hybpiper-rbgv-pipeline.nf` pipeline provides the optional  flag `--nosupercontigs`. When used, 'supercontigs' will not be constructed and only the single longest contig will be returned for each sample/gene. **Note:** In cases where your target file corresponds to multi-exon genes with long introns, running the pipeline with the `--nosupercontigs` can dramatically reduce the total loci sequence length recovered. 
-
-
-## Detection of putative chimeric contigs
-
-As described [above](#running-the-pipeline-with-the---nosupercontigs-flag), HybPiper can occasionally construct chimeric sequences for a given locus by stitching together contigs corresponding to different paralogs. 
-
-The `hybpiper-rbgv-pipeline.nf` pipeline implements a (currently very rough and not very sensitive) method to detect such putative chimeras. Details, including the effect of pipeline parameters `--discordant_reads_edit_distance <int>` and `--discordant_reads_cutoff <int>`, are described [here][3].
-
-After running the pipeline and recovering putative paralog sequences, all 'main' loci sequences (regardless of whether they've been flagged as putative chimeras or not), together with putative paralogs, are recovered and are available as per-target `.fasta` files in the results subfolder `11_paralogs`.
-
-The results subfolder `12_paralogs_noChimeras` contains the same data as folder `11_paralogs`, except that putative chimeric sequences have been removed.
-
-
-## Adjusting paralog detection settings
-
-HybPiper performs a rough test for the presence of paralogs in a SPAdes assembly for a given sample and gene. It does this by searching for more than one contig matching a given target file reference, where each contig is greater than 75% of the reference length, as described [here][8] (note that the Wiki states 85%, but this value is hard-coded as 75% in the default HybPiper code (see exonerate_hits.py [here][9]). 
-
-The `hybpiper-rbgv-pipeline.nf` pipeline allows this percentage cut-off to be specified using the `--paralog_warning_min_len_percent <decimal>` parameter. The default value is 0.75.    
-
-## Merging reads prior to SPAdes assembly
-
-When paired-end sequencing is generated using libraries with short insert sizes, the forwards and reverse reads of a given pair can overlap. In such cases, target locus recovery can be improved when SPAdes assemblies are performed with merged reads*, that is, when a single contig is produced from overlapping pairs when possible. This can be done by providing the `hybpiper-rbgv-pipeline.nf` pipeline with the flag `--merged`. If used, paired-end reads will be merged with [bbmerge.sh][10] using default settings, and SPAdes assemblies will be carried out with both merged and unmerged output. 
-
-*CJJ: benchmarking is required here; this is currently word-of-mouth although it makes intuitive sense...
 
 ## Managing computing resources
 
-The config file `hybpiper-rbgv.config` can be edited to suit the computing resources available on your local machine, and it can also be used to specify resource requests when running the pipeline and submitting jobs via a scheduling system such as SLURM. **Note** that this is a feature of Nextflow and applies to all Nextflow scripts as described [here][4]. This can be achieved by defining `profiles` in the config file; the `hybpiper-rbgv.config` file provided has the profiles `standard` and `slurm`. 
+The config file `hybpiper.config` can be edited to suit the computing resources available on your local machine, and it can also be used to specify resource requests when running the pipeline and submitting jobs via a scheduling system such as SLURM. **Note** that this is a feature of Nextflow and applies to all Nextflow scripts as described [here][4]. This can be achieved by defining `profiles` in the config file; the `hybpiper.config` file provided has the profiles `standard` and `slurm`. 
 
-By [default][6], if you run the `hybpiper-rbgv-pipeline.nf` script without specifying a profile (e.g. by using the parameter `-profile slurm`), Nextflow will use the profile `standard`. If you open the `hybpiper-rbgv.config` in a text editor and find the definition of the `standard` profile (line beginned with `standard {`), you'll see it's possible to specify resources for each Nextflow `process` that is defined in the `hybpiper-rbgv-pipeline.nf` script. For example:
+By [default][6], if you run the `hybpiper.nf` script without specifying a profile (e.g. by using the parameter `-profile slurm`), Nextflow will use the profile `standard`. If you open the `hybpiper.config` in a text editor and find the definition of the `standard` profile (line beginning with `standard {`), you'll see it's possible to specify resources for each Nextflow `process` that is defined in the `hybpiper.nf` script. For example:
 
      standard {
              process {
@@ -162,3 +128,5 @@ By [default][7], Nextflow will try to run as many processes in parallel as possi
 [9]:https://github.com/mossmatters/HybPiper/blob/2118bb27756e345f1d829deb4ebdb4498ae5ae8d/exonerate_hits.py#L459 "Link to original HybPiper exonerate_hits.py code"
 [10]:https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbmerge-guide/ "Link to bbmerge.sh website"
 [11]:https://github.com/ablab/spades/issues/18#issuecomment-305639398 "Link to description of cov-cutoff"
+[12]:https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#10-hybpiper-assemble
+[13]:https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations
