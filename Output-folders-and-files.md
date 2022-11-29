@@ -2,13 +2,6 @@
 
 Your top-level results folder will be called `results`, unless you provided an alternative name via the `--outdir <directory_name>` option. It will contain a number of subfolders, which are described below.
 
-- **`00_translated_target_file`**
-
-  This folder will only be present if you've run the pipeline with the `--translate_target_file_for_blastx` flag. It contains the files:
-  - `target_file_translated.fasta`. A fasta file with protein translations of your nucleotide target file sequences. **Note:** it is expected that your nucleotide target file sequences can be translated correctly in the first forwards frame. 
-  - `translation_warnings.txt`. A text file containing warnings for nucleotide target file sequences that either a) were not a multiple of three and hence did not comprise complete codons only; or b) contained stop codons in the translated protein. 
-
-
 - **`01_namelist`**
 
   This folder contains the text file `namelist.txt`, containing a list of sample names. These names are derived from the common prefix preceding the first underscore (`_`) in your read files. For example, if your read files are named:
@@ -55,11 +48,11 @@ See [here][9] for more details.
 
 - **`03b_trimmomatic_paired_and_single_reads`**
 
-  This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of paired-end read files was used a pipeline input, this folder will contain a forwards and reverse file for paired reads passing the Trimmomatic QC, and a file of orphaned reads (i.e. those reads with a mate that didn't pass QC. For example:
+  This folder will only be present if the pipeline was run with the `--use_trimmomatic` flag. If a directory of paired-end read files was used a pipeline input, this folder will contain a forwards and reverse file for paired reads passing the Trimmomatic QC, and a file of orphaned reads (i.e. those reads with a mate that didn't pass QC). For example:
 
       79678_combinedLanes_R1_forward_paired.fq
       79678_combinedLanes_R2_reverse_paired.fq
-      79678_combinedLanes_both_unpaired.fq
+      79678_combinedLanes_R1-R2_unpaired.fq
 
 
 - **`03c_trimmomatic_single_reads`**
@@ -71,40 +64,8 @@ See [here][9] for more details.
 
 - **`04_processed_gene_directories`**
 
-   This folder contains a subfolder for each of your samples, corresponding to the output of running the original HybPiper scripts. The contents of these folders are largely described on the original HybPiper Wiki [here][3]. Additional files produced by HybPiper-RBGV in each main sample subfolder are:
+   This folder contains a subfolder for each of your samples, corresponding to the output of running the original HybPiper command `hybpiper assemble`. The contents of these folders are described in the HybPiper wiki [here][3].
 
-   - `<sample_name>_genes_with_supercontigs.csv`. A comma-separated-values file collated from per-gene supercontig reports (see below). Contains per-gene information on whether a supercontig was created (i.e. if no single long contig existed) or not. If a supercontig approach was used to generate a locus sequence, the SPAdes contigs used are listed, along with the contig extraction coordinates required to trim overlapping contig termini when creating the supercontig. This latter process is new in HybPiper-RGBV, and is necessary to avoid adding repeats into loci sequences which can otherwise occur in some cases (in worst-case scenarios, a HybPiper locus sequence could previously consist of two very similar contigs concatenated head to tail, resulting in a large tandem repeat). For example, the `.csv` file might contain:
-
-
-       |Sample name|Gene name |SPAdes contigs and extraction coordinates|
-       |---|---|---|
-       |79678|5426|NODE_1_length_1984_cov_17.131620 [374 1599]|NODE_2_length_639_cov_5.523132 [372 None]
-       |79678|4796|NODE_4_length_450_cov_5.361930 [98 176]|NODE_1_length_3133_cov_10.865510 [532 None]
-       |79678|6601|No supercontig created
-
-       ...etc
-  
-
-   - `<sample_name>_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports (see below). As described [here][1], the HybPiper supercontig approach can sometimes concatenate contigs from different paralogs to create a locus sequence. HybPiper-RBGV has a (currently very rough) [approach][6] to detect such cases. This `.csv` file lists any such target locus that is potentially chimeric sequence, e.g.:
-
-        |Sample name|Gene name |Chimera report|
-        |---|---|---|
-        |79678|5426|POTENTIAL MULTIPLE PARALOGS PRESENT IN SUPERCONTIG
-        |79678|5921|POTENTIAL MULTIPLE PARALOGS PRESENT IN SUPERCONTIG
-        |79678|6036|POTENTIAL MULTIPLE PARALOGS PRESENT IN SUPERCONTIG
-
-
-   Each sample subfolder contains additional subfolders for each target gene. Within each gene folder HybPiper-RBGV generates the following files:
-
-   - `<sample_name>_interleaved.fastq`. A file of interleaved paired-end reads mapped to this target sequence, in `.fastq` format. Used if the pipeline flag `--merged` is [provided][8]. 
-
-   Finally, each gene folder contains yet another subfolder, named according to the sample name. Within this subfolder, HybPiper-RBGV generates the following files (if required for sample/gene analysis):
-
-   - `CJJ_supercontig.fasta`. A `.fasta` file containing a nucleotide 'supercontig' sequence, generated following any necessary contig range extractions to remove overlaps between contig termini. Used as a reference for [read mapping to detect putative chimera sequences][6]. [CJJ: rename this file to `RBGV_supercontig.fasta`]
-   - `CJJ_supercontig.sam`. An alignment file in `.sam` format (see [here][7]), generated by mapping pair-end interleaved reads against the `CJJ_supercontig.fasta` reference using BBmap, with the settings `pairedonly=t mappedonly=t maxindel=0 strictmaxindel=t nodisk=t subfilter={subfilter} ambiguous=toss`. Note that the `subfilter` value default is `7`, but this is user adjustable with the pipeline parameter `--bbmap_subfilter <int>`.  [CJJ: rename this file to `RBGV_supercontig.sam`]
-   - `CJJ_supercontig_properPair.sam`. The `CJJ_supercontig.sam` file above filtered to only contain reads that mapped as proper pairs. Redundant and will be removed in future versions.
-   - `diagnostic_reads.sam`. An alignment file in `.sam` format comprising the `CJJ_supercontig.sam` file filtered to remove read pairs except those fitting the discordant pair thresholds (see [here][6]). [CJJ: rename this file to `RBGV_diagnostic_reads.sam`] 
-   - `genes_with_supercontigs.csv`. A comma-separated-values file containing supercontig information. This file is collated for all genes into the `<sample_name>_genes_with_supercontigs.csv` file described above.
 
 
 - **`05_visualise`**
@@ -181,7 +142,7 @@ See [here][9] for more details.
 
 [1]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#detection-of-putative-chimeric-contigs "Link to Additional-pipeline-features-and-detail Wiki sub-heading"
 [2]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics "Link to original HybPiper tutorial"
-[3]: https://github.com/mossmatters/HybPiper/wiki#results-and-output-files "Link to original HybPiper Wiki entry results-and-output-files"
+[3]: https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble "Link to original HybPiper Wiki entry results-and-output-files"
 [4]: https://github.com/mossmatters/HybPiper/wiki/Introns "Link to original HybPiper Wiki entry Introns"
 [5]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences "Link to original HybPiper Wiki entry retrieving-sequences"
 [6]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Detecting-putative-chimeric-loci-sequences "Link to Wiki entry Detecting-putative-chimeric-loci-sequences"
