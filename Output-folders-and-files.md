@@ -81,14 +81,12 @@ See [here][9] for more details.
   - `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, output from the HybPiper command `hybpiper stats`. Column details are described in the HybPiper tutorial [here][2].
   - `seq_lengths.tsv`. A table in tab-separated-values format, containing the lengths of each recovered gene sequence for each sample, along with the mean sequence length for each gene within the target file, output by the HybPiper command `hybpiper stats`.
 
+  - A folder for each sample e.g. `79678` containing:
 
-   - A folder for each sample e.g. `79678` containing:
-
-
-
-
-      - `79678_genes_with_supercontigs.csv`. A comma-separated-values file collated from per-gene supercontig reports. See above for a more complete description. 
-      - `79678_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports. See above for a more complete description.
+      - `79678_genes_stitched_contig.csv`. A comma-separated-values file collated from per-gene stitched contig reports. See above for a more complete description. 
+      - `79678_genes_derived_from_putative_chimeric_stitched_contig.csv`. A comma-separated-values file collated from per-gene putative chimeric stitched contig reports. See above for a more complete description.
+      - `79678_genes_with_long_paralog_warnings.txt`. A text file listing genes that had [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) paralog warnings.
+      - `79678_genes_with_paralog_warnings_by_contig_depth.csv`. A text file listing genes that had paralog warnings paralog warnings due to contig [depth](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-paralogs-warning-by-contig-depth)).
 
 
 - **`07_sequences_dna`**
@@ -103,17 +101,17 @@ See [here][9] for more details.
 
 - **`09_sequences_intron`**
 
-   If the pipeline was run with the `--run_intronerate` flag, this folder contains `*.intron.fasta` files for each gene in your target file. Each file contains putative introns from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `intron`. Manually review and use with caution.
+   If the pipeline was run with the `--run_intronerate` flag, this folder contains `*_intron.fasta` files for each gene in your target file. Each file contains putative introns from each sample, as recovered by the HybPiper command `hybpiper assemble --run_intronerate` (see [here][4]) followed by the command `hybpiper retrieve_sequences` with the [option][5] `intron`. Manually review these sequences and use with caution.
 
 
 - **`10_sequences_supercontig`**
 
-   If the pipeline was run with the `--run_intronerate` flag, this folder contains `*.supercontig.fasta` files for each gene in your target file. Each file contains a 'supercontig' from each sample, as recovered by the HybPiper script `intronerate.py` (see [here][4]) followed by the script `retrieve_sequences.py` with the [option][5] `supercontig`. Manually review and use with caution.
+   If the pipeline was run with the `--run_intronerate` flag, this folder contains `*_supercontig.fasta` files for each gene in your target file. Each file contains a 'supercontig' from each sample, as recovered by the HybPiper command `hybpiper assemble --run_intronerate` (see [here][4]) followed by the script `hybpiper retrieve_sequences` with the [option][5] `supercontig`. Manually review these sequences and use with caution.
 
 
 - **`11_paralogs`**
 
-   This folder contains a nucleotide `*.paralogs.fasta` file for each gene in your target file. Each file contains the same sequences found in folder `07_sequences_dna`, along with any additional sequences that HybPiper has flagged as putative paralogs. If such putative paralogs are present for a given sample, the `.fasta` header of the 'main' sequence selected by HybPiper will contain the suffix `.main`, whereas paralog sequence header will have the suffix `.0`, `.1` etc. For example:
+   This folder contains a nucleotide `*_paralogs.fasta` file for each gene in your target file. Each file contains the sequence** found in folder `07_sequences_dna`, along with any additional sequences that HybPiper has flagged as putative paralogs. If such putative paralogs are present for a given sample, the `.fasta` header of the 'main' sequence selected by HybPiper will contain the suffix `.main`, whereas paralog sequence header will have the suffix `.0`, `.1` etc. For example:
 
        >79679.0 NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471
        ATGATGATGTGAGGTATGAGTGTGAAGAACTTTGATCCAGTCCGACATGCTGGAAGA...
@@ -126,18 +124,19 @@ See [here][9] for more details.
   
    Note that the text following the space in the fasta headers (e.g. `NODE_1_length_1884_cov_18.097952,UMUL-7324,0,231,91.34,(+),422,1471`) corresponds to the sequence description, and is not part of the sequence name. It includes the SPAdes contig name, and details from Exonerate searches conducted as part of the HybPiper pipeline. You can ignore this information in this case. 
 
+   - `logs`. A directory containing the files:
+      - `paralog_report.tsv`. A table in tab-separated-values format, containing the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample (i.e. potential paralogs if > 1)
+      - `paralogs_above_threshold_report.txt`. A text file that lists 1) The number and names of genes with paralogs in a minimum percentage of samples; 2) The number and names of samples that have paralogs in a minimum percentage of genes. By default, this percentage is set to zero, so all genes and samples with paralogs will be reported.
+
+   **NOTE: if paralogs are detected for a given gene/sample, the sequence in the paralog file with the suffix *.main will not necessarily be identical to the corresponding *.FNA sequence. This is because each paralog sequence is recovered from a single SPAdes contig only, whereas the *.FNA sequence could be derived from a stitched contig (comprising sequence from more than one SPAdes contig).
 
 - **`12_paralogs_noChimeras`**
 
   As described [here][1], this folder contains the same files/sequences as found in folder `11_paralogs`, but with putative chimeric sequences removed.
 
 
-[1]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#detection-of-putative-chimeric-contigs "Link to Additional-pipeline-features-and-detail Wiki sub-heading"
+[1]: https://github.com/chrisjackson-pellicle/hybpiper-nf/wiki/Detecting-putative-chimeric-loci-sequences
 [2]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics "Link to original HybPiper tutorial"
 [3]: https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble "Link to original HybPiper Wiki entry results-and-output-files"
 [4]: https://github.com/mossmatters/HybPiper/wiki/Introns "Link to original HybPiper Wiki entry Introns"
 [5]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences "Link to original HybPiper Wiki entry retrieving-sequences"
-[6]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Detecting-putative-chimeric-loci-sequences "Link to Wiki entry Detecting-putative-chimeric-loci-sequences"
-[7]: https://samtools.github.io/hts-specs/SAMv1.pdf "Link to SAM specification pdf"
-[8]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#merging-reads-prior-to-spades-assembly "Link with Wiki subheading merging-reads-prior-to-spades-assembly"
-[9]: https://github.com/chrisjackson-pellicle/HybPiper-RBGV/wiki/Additional-pipeline-features-and-details#combining-read-files-for-samples-run-across-multiple-lanes "Link to Wiki section combining-read-files-for-samples-run-across-multiple-lane"
