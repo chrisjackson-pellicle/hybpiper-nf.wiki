@@ -78,23 +78,13 @@ See [here][9] for more details.
 - **`06_summary_stats`**
 
   This folder contains:
-  - `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, output from the HybPiper command `hybpiper stats`. For example:  
-
-     |Name|NumReads|ReadsMapped|PctOnTarget|GenesMapped|GenesWithContigs|GenesWithSeqs|GenesAt25pct|GenesAt50pct|GenesAt75pct|Genesat150pct|ParalogWarnings|GenesWithoutSupercontigs|GenesWithSupercontigs|GenesWithTrimmedSupercontigs_subset|GenesWithSupercontigSkipped|GenesWithPotentialParalogsInSupercontig
-     |----|--------|-----------|-----------|-----------|----------------|-------------|------------|------------|------------|-------------|---------------|------------------------|---------------------|-----------------------------------|---------------------------|---------------------------------------|
-     |79679|646672|109297|0.169|50|312|312|297|257|183|0|38|174|138|126|0|21
-     |79678|624968|119286|0.191|351|317|316|310|269|202|0|44|169|147|136|0|26
-
-     Most of the columns in the table are described in the original HybPiper tutorial [here][2]. Columns that are new to HybPiper-RBGV are:
-     - *GenesWithoutSupercontigs*. The number of genes that did **not** require a supercontig approach to generate a locus sequence, as there was a single contig longer than the length threshold (90%). Applies if the flag `--nosupercontigs` is **not** used. 
-     - *GenesWithSupercontigs*. The number of genes that **did** require a supercontig approach to generate a locus sequence.
-     - *GenesWithTrimmedSupercontigs_subset*. The number of genes that **did** require a supercontig approach to generate a locus sequence, and **did** require at least one of the constituent contigs to be trimmed to remove overlapping termini between contig hits against the reference protein query. 
-     - *GenesWithSupercontigSkipped*. When the `--nosupercontigs` is provided, the number of genes that would otherwise have had supercontigs created.
-     - *GenesWithPotentialParalogsInSupercontig*. The number of genes flagged as potentially [chimeric][1]; such genes are **not** present in the `.fasta` files in results subfolder `12_paralogs_noChimeras`.  
-
-     Note: When mapping reads to targets using BLASTx instead of BWA, HybPiper currently doesn't generate values for the `NumReads` or `PctOnTarget` columns, and will display `NA` instead.
+  - `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, output from the HybPiper command `hybpiper stats`. Column details are described in the HybPiper tutorial [here][2].
 
    - A folder for each sample e.g. `79678` containing:
+
+
+
+
       - `79678_genes_with_supercontigs.csv`. A comma-separated-values file collated from per-gene supercontig reports. See above for a more complete description. 
       - `79678_supercontigs_with_discordant_reads.csv`. A comma-separated-values file collated from per-gene supercontig discordant_reads reports. See above for a more complete description.
 
