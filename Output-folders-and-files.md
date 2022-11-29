@@ -79,6 +79,8 @@ See [here][9] for more details.
 
   This folder contains:
   - `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, output from the HybPiper command `hybpiper stats`. Column details are described in the HybPiper tutorial [here][2].
+  - `seq_lengths.tsv`. A table in tab-separated-values format, containing the lengths of each recovered gene sequence for each sample, along with the mean sequence length for each gene within the target file, output by the HybPiper command `hybpiper stats`.
+
 
    - A folder for each sample e.g. `79678` containing:
 
