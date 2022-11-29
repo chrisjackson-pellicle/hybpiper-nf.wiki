@@ -71,14 +71,14 @@ See [here][9] for more details.
 - **`05_visualise`**
 
   This folder contains:
-  - `seq_lengths.txt`. A tab-separated-values text file of sequence lengths for all target genes, output by the HybPiper script `get_seq_lengths.py`.
-  - `heatmap.png`. A heatmap image in `.png` format showing gene recovery and length per sample, output by the HybPiper script `gene_recovery_heatmap_ggplot.R`. 
+  - `recovery_heatmap.png`. A heatmap image in `.png` format showing gene recovery and length per sample, output by the HybPiper command `hybpiper recovery_heatmap`.
+- `paralog_heatmap.png`. A heatmap image in `.png` format depicting the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample, output by the HybPiper command `hybpiper paralog_retriever`.
 
 
 - **`06_summary_stats`**
 
   This folder contains:
-  - `stats.txt`. A tab-separated-values text file containing statistics on the HybPiper-RBGV run, output from the (modified) HybPiper script `hybpiper_stats.py`. For example:  
+  - `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, output from the HybPiper command `hybpiper stats`. For example:  
 
      |Name|NumReads|ReadsMapped|PctOnTarget|GenesMapped|GenesWithContigs|GenesWithSeqs|GenesAt25pct|GenesAt50pct|GenesAt75pct|Genesat150pct|ParalogWarnings|GenesWithoutSupercontigs|GenesWithSupercontigs|GenesWithTrimmedSupercontigs_subset|GenesWithSupercontigSkipped|GenesWithPotentialParalogsInSupercontig
      |----|--------|-----------|-----------|-----------|----------------|-------------|------------|------------|------------|-------------|---------------|------------------------|---------------------|-----------------------------------|---------------------------|---------------------------------------|
