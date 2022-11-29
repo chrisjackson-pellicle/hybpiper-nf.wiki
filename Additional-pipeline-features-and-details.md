@@ -1,5 +1,3 @@
-**Documentation update in progress 28 November 2022**
-
 ## General assembly commands
 
 The `hybpiper.nf` Nextflow script supports all command line parameters available for the native HybPiper command `hybpiper assemble`. To view these command line parameters, please see the HybPiper wiki [here][12].
