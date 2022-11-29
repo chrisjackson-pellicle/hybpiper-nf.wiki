@@ -72,7 +72,7 @@ See [here][9] for more details.
 
   This folder contains:
   - `recovery_heatmap.png`. A heatmap image in `.png` format showing gene recovery and length per sample, output by the HybPiper command `hybpiper recovery_heatmap`.
-- `paralog_heatmap.png`. A heatmap image in `.png` format depicting the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample, output by the HybPiper command `hybpiper paralog_retriever`.
+  - `paralog_heatmap.png`. A heatmap image in `.png` format depicting the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample, output by the HybPiper command `hybpiper paralog_retriever`.
 
 
 - **`06_summary_stats`**
