@@ -46,7 +46,7 @@ See full options [here][4].
 
 You could then run the pipeline using the command e.g.:
 
-    nextflow run hybpiper.nf -c hybpiper.config --illumina_reads_directory reads_for_hybpiper --target_file Angiosperms353_targetSequences.fasta
+    nextflow run hybpiper.nf -c hybpiper.config --illumina_reads_directory reads_for_hybpiper --targetfile_dna Angiosperms353_targetSequences.fasta
 
 
 
