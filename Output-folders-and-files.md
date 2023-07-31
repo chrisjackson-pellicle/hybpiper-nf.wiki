@@ -30,6 +30,8 @@ Your top-level results folder will be called `results`, unless you provided an a
       79679_combinedLanes_R1.fastq
       79679_combinedLanes_R2.fastq
 
+See [here][6] for more details. 
+
 
 - **`03a_trimmomatic_logs`**
 
@@ -140,3 +142,4 @@ Your top-level results folder will be called `results`, unless you provided an a
 [3]: https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble "Link to original HybPiper Wiki entry results-and-output-files"
 [4]: https://github.com/mossmatters/HybPiper/wiki/Introns "Link to original HybPiper Wiki entry Introns"
 [5]: https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences "Link to original HybPiper Wiki entry retrieving-sequences"
+[6]: https://github.com/chrisjackson-pellicle/hybpiper-nf/wiki/Additional-pipeline-features-and-details#combining-read-files-for-samples-run-across-multiple-lanes
