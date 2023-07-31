@@ -30,7 +30,6 @@ Your top-level results folder will be called `results`, unless you provided an a
       79679_combinedLanes_R1.fastq
       79679_combinedLanes_R2.fastq
 
-See [here][9] for more details. 
 
 - **`03a_trimmomatic_logs`**
 
