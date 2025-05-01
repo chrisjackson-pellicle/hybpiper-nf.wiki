@@ -82,13 +82,6 @@ See [here][6] for more details.
   - `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, output from the HybPiper command `hybpiper stats`. Column details are described in the HybPiper tutorial [here][2].
   - `seq_lengths.tsv`. A table in tab-separated-values format, containing the lengths of each recovered gene sequence for each sample, along with the mean sequence length for each gene within the target file, output by the HybPiper command `hybpiper stats`.
 
-  - A folder for each sample e.g. `79678` containing:
-
-      - `79678_genes_stitched_contig.csv`. A comma-separated-values file collated from per-gene stitched contig reports. See above for a more complete description. 
-      - `79678_genes_derived_from_putative_chimeric_stitched_contig.csv`. A comma-separated-values file collated from per-gene putative chimeric stitched contig reports. See above for a more complete description.
-      - `79678_genes_with_long_paralog_warnings.txt`. A text file listing genes that had [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) paralog warnings.
-      - `79678_genes_with_paralog_warnings_by_contig_depth.csv`. A text file listing genes that had paralog warnings paralog warnings due to contig [depth](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-paralogs-warning-by-contig-depth)).
-
 
 - **`07_sequences_dna`**
 
